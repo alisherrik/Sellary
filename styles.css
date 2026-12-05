@@ -21,3 +21,28 @@
 nav{order:2;margin-left:auto;gap:24px}.menu-toggle{order:4}.language-switch{order:3;display:flex;gap:2px;margin-left:22px;border:1px solid var(--line);border-radius:7px;padding:2px;font-size:11px;font-weight:600;flex-shrink:0}.language-switch>a{display:grid;place-items:center;min-width:36px;min-height:40px;border-radius:4px;color:var(--muted)}.language-switch>a:hover{color:var(--blue);background:var(--tint)}.language-switch>a[aria-current=page]{color:white;background:var(--blue)}.hero .actions{flex-wrap:wrap}.feature-title>.icon{flex-shrink:0}.product-tile{min-width:0}html[lang=ru] .hero h1{font-size:clamp(40px,4.4vw,62px);line-height:1.14}html[lang=ru] h2{text-wrap:balance}html[lang=ru] .mini-receipt{min-width:0}html[lang=ru] .receipt-header{flex-wrap:wrap;gap:4px}html[lang=ru] .demo-pay{white-space:normal}html[lang=ru] .feature-title h3{font-size:16px}html[lang=ru] .hero .text-link{font-size:12px}
 @media(max-width:900px){.menu-toggle{display:flex;position:relative;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-left:12px;padding:11px;border:1px solid var(--line);border-radius:7px;background:white}.menu-toggle>span{height:1.5px;width:20px;background:var(--ink);transition:transform .2s}.menu-toggle[aria-expanded=true]>span:first-child{transform:translateY(3.25px) rotate(45deg)}.menu-toggle[aria-expanded=true]>span:last-child{transform:translateY(-3.25px) rotate(-45deg)}.language-switch{margin-left:auto}nav{display:none;position:absolute;top:100%;left:0;right:0;padding:20px;background:white;border-bottom:1px solid var(--line);box-shadow:0 12px 20px -16px #12264930;align-items:stretch;gap:0}nav.open{display:flex;flex-direction:column}nav>a{padding:12px;font-size:14px}nav>.nav-download{justify-content:space-between;margin-top:8px}}
 @media(max-width:640px){html[lang=ru] .hero h1{font-size:clamp(32px,8.7vw,52px)}.language-switch{font-size:10px}.language-switch>a{min-width:32px;min-height:38px}html[lang=ru] .hero .actions{gap:16px}html[lang=ru] .hero .text-link{font-size:11px}html[lang=ru] .shop-copy h2{font-size:40px}html[lang=ru] .final-inner h2{font-size:32px}html[lang=ru] .workspace-tabs button{font-size:10px}html[lang=ru] .receipt-header{margin-bottom:8px}html[lang=ru] .payment-methods{gap:2px}html[lang=ru] .payment-methods>span{padding-inline:3px}html[lang=ru] .phone-shop-title{font-size:19px}}
+
+.pricing-section .section-intro{margin-bottom:38px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{position:relative;border:1px solid var(--line);border-radius:20px;padding:30px 28px 26px;background:#fff;display:flex;flex-direction:column}
+.plan-hot{border:2px solid var(--blue);box-shadow:0 18px 50px -24px rgba(37,99,235,.45)}
+.plan-badge{position:absolute;top:-12px;left:26px;background:var(--blue);color:#fff;font-size:11px;font-weight:600;padding:4px 11px;border-radius:99px;letter-spacing:.02em}
+.plan h3{font-size:24px}
+.plan-for{font-size:13px;margin-top:4px;min-height:42px}
+.plan-limits{display:flex;gap:18px;font-size:12px;color:var(--muted);padding:14px 0;margin:14px 0 6px;border-block:1px solid var(--line)}
+.plan-limits strong{font-size:20px;color:var(--ink);margin-right:3px;font-variant-numeric:tabular-nums}
+.plan-price{padding:14px 0 12px}
+.plan-price+.plan-price{border-top:1px dashed var(--line)}
+.plan-label{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.plan-amount{font-size:14px;color:var(--muted);font-weight:600}
+.plan-amount strong{font-size:34px;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:2px}
+.plan-hot .plan-price:not(.plan-once) .plan-amount strong{color:var(--blue)}
+.plan-monthly{font-size:13px;color:var(--muted)}
+.plan-monthly strong{color:var(--ink)}
+.plan .check-list{margin:14px 0 0}
+.pricing-terms{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.pricing-terms>div{background:#f9fafb;border-radius:16px;padding:22px 24px}
+.pricing-terms h3{font-size:16px;margin-bottom:6px}
+.pricing-terms p{font-size:13px;line-height:1.6}
+.pricing-note{margin-top:18px}
+@media(max-width:900px){.pricing-grid,.pricing-terms{grid-template-columns:1fr}.plan-for{min-height:0}.pricing-grid{gap:26px}}
