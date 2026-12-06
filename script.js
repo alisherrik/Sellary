@@ -1,4 +1,16 @@
 'use strict';
+// =====================================================================================
+// DEMO CONTACT: the one place that decides where «Получить демо» requests go.
+// The landing page had no contact details, so these are empty. Fill in at least one
+// before publishing; an empty value hides that channel. build.py warns while all are empty.
+const DEMO_CONTACT = {
+  telegram: '', // Telegram username without @
+  whatsapp: '', // international number, digits only, e.g. 992 + the number
+  email: ''     // e-mail address
+};
+// =====================================================================================
+const RELEASES_PAGE = 'https://github.com/alisherrik/Sellary/releases/latest';
+const RELEASE_API = 'https://api.github.com/repos/alisherrik/Sellary/releases/latest';
 const isRussian = document.documentElement.lang === 'ru';
 const t = text => (window.SELLARY_TRANSLATIONS || {})[text]
   || (isRussian && /^[\d,.]+ TJS$/.test(text) ? text.replace(/,/g, ' ').replace('.', ',') : text);
@@ -47,6 +59,7 @@ const views={
 pos:{title:'A smooth sale. A clear record.',description:'Find products by name or barcode, build a basket, and take payment. Keep every receipt connected to your stock and money.',checks:['Multiple tenders on one sale','Customer credit and repayment tracking','Receipt history, returns, and cancellations'],table:'One sale. Three ways to pay.',head:['Payment method','Amount','Status'],rows:[['Cash','26.00 TJS','Recorded'],['Non-cash payment','20.00 TJS','Recorded'],['Customer credit','4.00 TJS','On account']],footer:'Illustrative split payment',total:'50.00 TJS'},
 inventory:{title:'Know what’s on your shelves.',description:'Manage products, categories, barcodes, prices, and stock. Trace inventory through purchase layers, sales, counts, and write-off documents.',checks:['FIFO inventory and recorded costs','Physical counts with conflict checks','Separate write-offs and supplier returns'],table:'Your catalog, with context.',head:['Product','On hand','Status'],rows:[['Fresh milk','36 units','In stock'],['Basmati rice','48 kg','In stock'],['Green tea','4 packs','Low stock']],footer:'Illustrative inventory · last recorded stock',total:'Traceable movements'},
 purchasing:{title:'From supplier to stockroom.',description:'Keep suppliers and purchase orders organized. Receive incoming goods into stock and follow purchase prices over time.',checks:['Supplier and purchase order records','Receive goods into inventory layers','Purchase reports and cost comparisons'],table:'A place for every delivery.',head:['Purchase order','Supplier','Status'],rows:[['PO #0081','Local dairy','Received'],['PO #0082','Grocery supplier','Received'],['PO #0083','Tea distributor','Ordered']],footer:'Illustrative purchasing workflow',total:'Connected to inventory'},
+money:{title:'Know where every somoni is.',description:'See the till and every bank, card or mobile account. Record deposits, withdrawals and transfers; a shift is counted when it opens and when it closes.',checks:['Till and non-cash account balances','Debt repayments kept apart from sales','Shift counts: expected against counted cash'],table:'Where the money is today.',head:['Account','Balance','Status'],rows:[['Till','1,240.00 TJS','Shift open'],['Card · bank','860.00 TJS','Matches'],['Mobile payments','310.00 TJS','Matches']],footer:'Illustrative balances',total:'Every movement has a document'},
 reports:{title:'Understand the numbers behind the day.',description:'Review turnover, returns, cost of goods, profit, purchase costs, and stock. Follow money separately from the value of goods sold.',checks:['Sales trends and top-selling products','Write-off costs shown separately','Period reports and reconciliation history'],table:'The story behind a trading day.',head:['Measure','Calculation','Amount'],rows:[['Net revenue','Sales less returns','1,200.00 TJS'],['Cost of goods','Recorded FIFO costs','860.00 TJS'],['Gross profit','Revenue less costs','340.00 TJS']],footer:'Illustrative figures · before write-off costs',total:'Source-based reporting'}
 };
 const panel=document.getElementById('workspace-panel');
@@ -56,7 +69,7 @@ const translateValue=value=>Array.isArray(value)?value.map(translateValue):t(val
 const v=Object.fromEntries(Object.entries(raw).map(([key,value])=>[key,translateValue(value)]));
 document.querySelectorAll('[role=tab]').forEach(t=>{const selected=t.dataset.view===name;t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;});
 panel.setAttribute('aria-labelledby','tab-'+name);
-panel.innerHTML='<div class="workspace-description"><h3>'+v.title+'</h3><p>'+v.description+'</p><ul class="check-list">'+v.checks.map(c=>'<li>'+c+'</li>').join('')+'</ul></div><div class="workspace-demo"><div class="table-top"><strong>'+v.table+'</strong><span>'+t('Example')+'</span></div><table class="demo-table"><caption class="sr-only">'+v.table+' '+t('Illustrative data.')+'</caption><thead><tr>'+v.head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+v.rows.map((r,rowIndex)=>'<tr>'+r.map((c,i)=>'<td'+(i===1?' class="cell-blue"':'')+'>'+(i===2&&name!=='reports'?'<span class="status-label'+(['On account','Low stock','Ordered'].includes(raw.rows[rowIndex][i])?' pending':'')+'">'+c+'</span>':c)+'</td>').join('')+'</tr>').join('')+'</tbody></table><div class="demo-footer"><span>'+v.footer+'</span><strong>'+v.total+'</strong></div></div>';
+panel.innerHTML='<div class="workspace-description"><h3>'+v.title+'</h3><p>'+v.description+'</p><ul class="check-list">'+v.checks.map(c=>'<li>'+c+'</li>').join('')+'</ul></div><div class="workspace-demo"><div class="table-top"><strong>'+v.table+'</strong><span>'+t('Example')+'</span></div><table class="demo-table"><caption class="sr-only">'+v.table+' '+t('Illustrative data.')+'</caption><thead><tr>'+v.head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+v.rows.map((r,rowIndex)=>'<tr>'+r.map((c,i)=>'<td'+(i===1?' class="cell-blue"':'')+'>'+(i===2&&name!=='reports'?'<span class="status-label'+(['On account','Low stock','Ordered','Shift open'].includes(raw.rows[rowIndex][i])?' pending':'')+'">'+c+'</span>':c)+'</td>').join('')+'</tr>').join('')+'</tbody></table><div class="demo-footer"><span>'+v.footer+'</span><strong>'+v.total+'</strong></div></div>';
 }
 document.querySelectorAll('[role=tab]').forEach((tab,index,all)=>{tab.addEventListener('click',()=>selectView(tab.dataset.view));tab.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(index+1)%all.length;else if(e.key==='ArrowLeft')next=(index+all.length-1)%all.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=all.length-1;else return;e.preventDefault();selectView(all[next].dataset.view);all[next].focus();});});
 selectView('pos');
@@ -68,3 +81,104 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute
 document.addEventListener('click',e=>{if(!e.target.closest('.header'))closeMenu();});
 matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)closeMenu();});
 document.getElementById('year').textContent=new Date().getFullYear();
+
+// --- Downloads: resolve the newest installer and APK through the GitHub API. ---------
+// release downloads (…/releases/latest/download/*.json) answer with a redirect that has no
+// CORS headers, so a browser cannot read latest.json/android.json; the REST API can be read.
+// Every button already points at the releases page, which stays the answer on any failure.
+const ASSET_PATTERNS = {windows: /_x64-setup\.exe$/i, android: /-arm64\.apk$/i};
+function applyRelease(release){
+  const version = String(release.tag_name || '').replace(/^v/i, '');
+  Object.entries(ASSET_PATTERNS).forEach(([key, pattern]) => {
+    const asset = (release.assets || []).find(a => pattern.test(a.name || ''));
+    const meta = document.querySelector('[data-meta="'+key+'"]');
+    document.querySelectorAll('[data-asset="'+key+'"]').forEach(link => {
+      if (asset && /^https:\/\/github\.com\/alisherrik\/Sellary\/releases\/download\//.test(asset.browser_download_url)) {
+        link.href = asset.browser_download_url;
+      }
+    });
+    if (!meta) return;
+    if (asset) {
+      const size = (asset.size / 1048576).toFixed(1).replace('.', isRussian ? ',' : '.');
+      meta.textContent = format('Version {version} · {size} MB', {version, size});
+    } else {
+      meta.textContent = t('The file is not in the latest release yet. The button opens the releases page.');
+    }
+  });
+}
+async function loadRelease(){
+  const key = 'sellary-release';
+  try {
+    const cached = JSON.parse(localStorage.getItem(key) || 'null');
+    // The unauthenticated API allows 60 requests an hour per IP, and a mobile carrier puts many
+    // phones behind one IP: remember the answer for a few hours.
+    if (cached && Date.now() - cached.at < 3 * 60 * 60 * 1000) return applyRelease(cached.release);
+  } catch (e) { /* storage unavailable */ }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(RELEASE_API, {headers: {Accept: 'application/vnd.github+json'}, signal: controller.signal});
+    if (!response.ok) return;
+    const data = await response.json();
+    const release = {tag_name: data.tag_name, assets: (data.assets || []).map(a => ({name: a.name, size: a.size, browser_download_url: a.browser_download_url}))};
+    try { localStorage.setItem(key, JSON.stringify({at: Date.now(), release})); } catch (e) { /* ignore */ }
+    applyRelease(release);
+  } catch (e) {
+    // Offline, blocked or rate-limited: the links keep pointing at the releases page.
+  } finally {
+    clearTimeout(timer);
+  }
+}
+if (document.querySelector('[data-release]')) loadRelease();
+// On an Android phone the APK is what the visitor came for: show it first.
+if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('is-android');
+
+// --- Demo request: compose a message for the configured contact. --------------------
+const enc = encodeURIComponent;
+function contactLinks(message){
+  const links = [];
+  const tg = String(DEMO_CONTACT.telegram || '').replace(/^@/, '').trim();
+  const wa = String(DEMO_CONTACT.whatsapp || '').replace(/\D/g, '');
+  const mail = String(DEMO_CONTACT.email || '').trim();
+  if (tg) links.push({label: 'Telegram', href: 'https://t.me/'+enc(tg)+(message ? '?text='+enc(message) : '')});
+  if (wa) links.push({label: 'WhatsApp', href: 'https://wa.me/'+wa+(message ? '?text='+enc(message) : '')});
+  if (mail) links.push({label: t('E-mail'), href: 'mailto:'+mail+(message ? '?subject='+enc(t('Sellary demo request'))+'&body='+enc(message) : '')});
+  return links;
+}
+const linkHtml = (link, cls) => '<a class="'+cls+'" href="'+link.href.replace(/"/g, '&quot;')+'" target="_blank" rel="noopener noreferrer">'+link.label+'</a>';
+const escapeHtml = text => text.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const directLinks = contactLinks('');
+if (directLinks.length) {
+  document.getElementById('demo-direct-links').innerHTML = directLinks.map(l => linkHtml(l, 'text-link')).join(' · ');
+  document.getElementById('demo-direct').hidden = false;
+}
+const demoForm = document.getElementById('demo-form');
+function fieldError(input, message){
+  const error = document.getElementById(input.id+'-error');
+  input.setAttribute('aria-invalid', message ? 'true' : 'false');
+  if (message) input.setAttribute('aria-describedby', error.id); else input.removeAttribute('aria-describedby');
+  error.textContent = message || '';
+  return !message;
+}
+demoForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const name = demoForm.elements.name, phone = demoForm.elements.phone;
+  const digits = phone.value.replace(/\D/g, '').length;
+  const okName = fieldError(name, name.value.trim() ? '' : t('Please enter your name.'));
+  const okPhone = fieldError(phone, /^[\d\s()+-]+$/.test(phone.value.trim()) && digits >= 7 ? '' : t('Please enter a phone number with at least 7 digits.'));
+  if (!okName || !okPhone) { (okName ? phone : name).focus(); return; }
+  const note = demoForm.elements.note.value.trim();
+  const message = [t('Hello! I would like a Sellary demo.'), t('Name')+': '+name.value.trim(), t('Type of business')+': '+demoForm.elements.shop.value, t('Phone')+': '+phone.value.trim()].concat(note ? [t('Comment')+': '+note] : []).join('\n');
+  const links = contactLinks(message);
+  const result = document.getElementById('demo-result');
+  result.innerHTML = '<strong>'+t('Your message is ready.')+'</strong>'
+    + (links.length ? '<p>'+t('Send it in one tap:')+'</p><div class="demo-channels">'+links.map(l => linkHtml(l, 'button primary')).join('')+'</div>' : '<p>'+t('Copy the text and send it to us.')+'</p>')
+    + '<pre class="demo-message">'+escapeHtml(message)+'</pre><button type="button" class="button secondary demo-copy-btn">'+icon('copy')+'<span>'+t('Copy the text')+'</span></button>';
+  result.hidden = false;
+  result.focus();
+  result.querySelector('.demo-copy-btn').addEventListener('click', async e => {
+    const label = e.currentTarget.querySelector('span');
+    try { await navigator.clipboard.writeText(message); label.textContent = t('Copied'); }
+    catch (err) { const range = document.createRange(); range.selectNodeContents(result.querySelector('pre')); getSelection().removeAllRanges(); getSelection().addRange(range); label.textContent = t('Select and copy'); }
+  });
+});
