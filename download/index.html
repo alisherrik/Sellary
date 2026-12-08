@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9fb">
-  <meta name="description" content="Download the official Sellary offline cashier for Windows PCs and Android phones, or sign in to the Web back office.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Download the free Sellary offline cashier for Windows and Android from official GitHub releases.">
   <meta property="og:title" content="Download Sellary — Windows, Android & Web">
-  <meta property="og:description" content="Download the official Sellary offline cashier for Windows PCs and Android phones, or sign in to the Web back office.">
+  <meta property="og:description" content="Download the free Sellary offline cashier for Windows and Android from official GitHub releases.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://alisherrik.github.io/Sellary/assets/social.png">
   <meta property="og:url" content="https://alisherrik.github.io/Sellary/download/">
@@ -29,6 +29,7 @@
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6M4 11v10h16V11M9 21v-7h6v7M3 9c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0Z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5M12 13v9M7 5.8l9 5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-5m5 5V6m5 10v-8"/></symbol>
@@ -37,7 +38,6 @@
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L4 6a2 2 0 0 0-1 2v11a2 2 0 0 0 2 2h15V8H5M20 12h-6v5h6m-3-2.5h.01"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 16V4h12v12H3Zm12-9h4l3 5v4h-7M1 16h2m4 0h10"/><circle cx="6" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-10 4a5 5 0 0 1 6 0M12 20h.01"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></symbol>
   <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m22 3-4 18-6-5-4 4v-7L22 3ZM2 10l20-7L8 13l-6-3Z"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
@@ -52,7 +52,7 @@
 
   <header class="header">
     <div class="container nav-bar">
-      <a class="brand" href="../"><img src="../assets/mark.svg" width="28" height="28" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="../"><img src="../assets/mark.svg" width="26" height="26" alt="">sellary<span class="brand-dot">.</span></a>
 
       <nav class="nav-links" id="nav-links" aria-label="Main">
         <a href="../">Overview</a>
@@ -62,13 +62,17 @@
       </nav>
 
       <div class="nav-right">
-        <div class="lang-switch" role="group" aria-label="Language"><a href="../uz/download/" title="O‘zbek">UZ</a><a href="../tj/download/" title="Тоҷикӣ">TJ</a><a href="../ru/download/" title="Русский">RU</a><a href="./" title="English" aria-current="true">EN</a></div>
-        <button type="button" class="theme-btn" id="theme-btn" aria-label="Toggle theme">
+        <div class="lang-select-wrap">
+          <svg class="icon lang-globe" aria-hidden="true"><use href="#i-globe"/></svg>
+          <select id="lang-select" class="lang-select" aria-label="Language"><option value="../uz/download/">UZ · O‘zbek</option><option value="../tj/download/">TJ · Тоҷикӣ</option><option value="../ru/download/">RU · Русский</option><option value="./" selected>EN · English</option></select>
+          <svg class="icon lang-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </div>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Theme">
           <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
         <a class="nav-signin" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Sign in</a>
-        <a class="btn btn-primary nav-cta" href="../#demo">14 days free</a>
+        <button type="button" class="btn btn-primary btn-sm nav-cta" data-open-demo>Get a demo</button>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
@@ -79,80 +83,91 @@
   <main id="main">
     <section class="container page-hero">
       <h1>Download Sellary.</h1>
-      <p>The cashier apps are free to download — sign in with your shop account. Computer, phone and web browser all share the same live shop data.</p>
+      <p>The cashier apps are free to download — sign in with your shop account. Computer, phone and browser share the same live data.</p>
     </section>
 
-    <section class="container section-tight" data-release>
+    <section class="container" style="padding-bottom:36px" data-release>
       <div class="grid-3">
         <article class="card dl-card" id="download-windows">
           <div class="dl-head">
             <span class="icon-box"><svg class="icon"><use href="#i-monitor"/></svg></span>
-            <div><h3>Cashier for Windows</h3><div class="dl-sub">Desktop & laptop · 64-bit (.exe)</div></div>
+            <div><h3>Windows Cashier</h3><div class="dl-sub">PC & laptop · 64-bit (.exe)</div></div>
           </div>
           <a class="btn btn-primary" data-asset="windows" href="https://github.com/alisherrik/Sellary/releases/latest" rel="noopener"><svg class="icon"><use href="#i-download"/></svg>Download for Windows</a>
           <div class="dl-meta" data-meta="windows">Latest release on GitHub</div>
-          <ol class="dl-steps"><li>Run the downloaded installer (.exe).</li><li>Sign in online the first time — your catalog downloads automatically.</li><li>From then on, keep selling even when the internet drops.</li></ol>
+          <ol class="dl-steps"><li>Run the installer (.exe).</li><li>Sign in online once — your catalog downloads automatically.</li><li>Keep selling even offline.</li></ol>
           <div class="dl-req">Windows 10 or newer (64-bit).</div>
         </article>
 
         <article class="card dl-card" id="download-android">
           <div class="dl-head">
             <span class="icon-box"><svg class="icon"><use href="#i-phone"/></svg></span>
-            <div><h3>Cashier for Android</h3><div class="dl-sub">Phone APK · direct install (not Google Play)</div></div>
+            <div><h3>Android Cashier</h3><div class="dl-sub">Smartphone APK · direct download</div></div>
           </div>
           <a class="btn btn-primary" data-asset="android" href="https://github.com/alisherrik/Sellary/releases/latest" rel="noopener"><svg class="icon"><use href="#i-download"/></svg>Download APK</a>
           <div class="dl-meta" data-meta="android">Latest release on GitHub</div>
-          <ol class="dl-steps"><li>Open this page on your Android phone and download the APK.</li><li>Tap the file and allow installing from your browser once.</li><li>Sign in with internet on — after that it works offline too.</li></ol>
-          <div class="dl-req">Android 7.0 or newer (64-bit arm64 phone).</div>
+          <ol class="dl-steps"><li>Download the APK on your Android phone.</li><li>Open the file and allow browser install once.</li><li>Sign in — works offline afterwards.</li></ol>
+          <div class="dl-req">Android 7.0+ (arm64 phone).</div>
         </article>
 
         <article class="card dl-card" id="download-web">
           <div class="dl-head">
             <span class="icon-box"><svg class="icon"><use href="#i-globe"/></svg></span>
-            <div><h3>Web Back Office</h3><div class="dl-sub">For shop owners & managers</div></div>
+            <div><h3>Web Back Office</h3><div class="dl-sub">For owners & managers</div></div>
           </div>
-          <a class="btn btn-secondary" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener"><svg class="icon"><use href="#i-globe"/></svg>Open Web version</a>
+          <a class="btn btn-secondary" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener"><svg class="icon"><use href="#i-globe"/></svg>Open in browser</a>
           <div class="dl-meta">Nothing to install</div>
-          <ol class="dl-steps"><li>Open in any modern browser on computer, tablet or phone.</li><li>Sign in with your username and password.</li><li>Manage stock, deliveries, staff permissions and profit reports.</li></ol>
-          <div class="dl-req">Requires an internet connection.</div>
+          <ol class="dl-steps"><li>Open in any modern browser.</li><li>Sign in with username and password.</li><li>Manage stock, deliveries and profit reports.</li></ol>
+          <div class="dl-req">Requires internet connection.</div>
         </article>
       </div>
 
-      <p style="margin-top:20px"><a class="link-arrow" href="https://github.com/alisherrik/Sellary/releases" rel="noopener">All versions and release notes on GitHub <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+      <p style="margin-top:16px"><a class="link-arrow" href="https://github.com/alisherrik/Sellary/releases" rel="noopener">All versions on GitHub <svg class="icon"><use href="#i-arrow"/></svg></a></p>
     </section>
 
-    <section class="section container">
-      <article class="card showcase-row">
-        <div>
-          <h2>Clean counter screen on Windows</h2>
-          <p style="margin-top:12px">No clutter for the cashier: press F2 to jump straight to barcode search, see live stock on every tile, and complete split payments in seconds.</p>
-        </div>
-        <img class="shot-img" src="../assets/shot-windows-cashier.webp" width="1366" height="768" loading="lazy" decoding="async" alt="Sellary Windows cashier screenshot">
-      </article>
+    <section class="section section-alt">
+      <div class="container">
+        <article class="card showcase-row">
+          <div>
+            <h2>Clean cashier screen on Windows</h2>
+            <p style="margin-top:8px">Zero clutter: press F2 to jump straight to barcode search, see stock left on every card, and finish split receipts fast.</p>
+          </div>
+          <img class="shot-img" src="../assets/shot-windows-cashier.webp" width="1366" height="768" loading="lazy" decoding="async" alt="Sellary Windows cashier screen">
+        </article>
 
-      <article class="card showcase-row">
-        <div>
-          <h2>The same till in your pocket</h2>
-          <p style="margin-top:12px">Great for a small counter, a market stall or a second till during rush hour. Scan barcodes with the phone camera and take cash, card or credit.</p>
-        </div>
-        <div class="phone-pair">
-          <img src="../assets/shot-android-catalog.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Sellary Android catalog screen">
-          <img src="../assets/shot-android-payment.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Sellary Android split payment screen">
-        </div>
-      </article>
+        <article class="card showcase-row">
+          <div>
+            <h2>The same till on your phone</h2>
+            <p style="margin-top:8px">Handy for a compact counter or a second register at busy hours. Scan barcodes with the phone camera and accept split payments.</p>
+          </div>
+          <div class="phone-pair">
+            <img src="../assets/shot-android-catalog.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Android cashier catalog">
+            <img src="../assets/shot-android-payment.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Android cashier split payment">
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="section container">
       <div class="section-head">
-        <h2>Setup & equipment questions</h2>
+        <h2>Hardware & setup questions</h2>
       </div>
-      <div class="faq-grid"><details><summary>How do barcode scanners and receipt printers connect?</summary><p>Any USB or Bluetooth scanner works right away, and receipts print through standard Windows or Android system printing. On phones, the camera scans barcodes too.</p></details><details><summary>Will updates interrupt a cashier mid-sale?</summary><p>Never. New versions show a quiet bar at the top, and you choose when to update between shifts.</p></details><details><summary>Is our shop data kept private?</summary><p>Every company workspace is strictly isolated, and you control whether a cashier sees only the till or back-office numbers.</p></details></div>
+      <div class="faq-grid"><details><summary>How do printers and scanners connect?</summary><p>Any standard USB/Bluetooth barcode scanner and receipt printer recognized by Windows or Android works out of the box.</p></details><details><summary>Will updates interrupt a sale?</summary><p>Never. Updates appear quietly at the top and you install them between shifts.</p></details><details><summary>Is our business data isolated?</summary><p>Yes. Each company workspace is isolated and cashier access can be restricted to selling only.</p></details></div>
+    </section>
+    <section class="section container" id="demo">
+      <div class="cta-banner">
+        <div>
+          <h2>Try Sellary in your shop free for 14 days</h2>
+          <p>We set up your workspace, walk you through the till live and help onboard your sellers.</p>
+        </div>
+        <button type="button" class="btn btn-white" data-open-demo>Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
     </section>
   </main>
 
   <footer class="footer-wrap">
     <div class="container footer">
-      <a class="brand" href="../"><img src="../assets/mark.svg" width="24" height="24" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="../"><img src="../assets/mark.svg" width="23" height="23" alt="">sellary<span class="brand-dot">.</span></a>
       <nav class="footer-links" aria-label="Footer">
         <a href="../">Overview</a>
         <a href="../pricing/">Pricing</a>
@@ -166,5 +181,41 @@
       </div>
     </div>
   </footer>
+
+  <!-- Billz-Style Demo Request Modal -->
+  <div class="modal-backdrop" id="demo-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      <div class="modal-head">
+        <span class="badge-pill" style="margin-bottom:4px"><span class="badge-dot"></span>14 days of Business free</span>
+        <h2 id="demo-modal-title">Get a free live demo</h2>
+        <p>Leave your name and phone — we will show Sellary on a real shop setup and help pick the right plan.</p>
+      </div>
+      <div class="selected-plan-chip" id="selected-plan-chip" hidden></div>
+      <form class="demo-form" id="demo-form" novalidate>
+        <div class="field">
+          <label for="demo-name">Your name</label>
+          <input id="demo-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          <span class="field-error" id="demo-name-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-phone">Phone number</label>
+          <input id="demo-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="+992">
+          <span class="field-error" id="demo-phone-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-shop">Type of shop</label>
+          <select id="demo-shop" name="shop"><option>Neighborhood or grocery shop</option><option>Mini-market with several tills</option><option>Wholesale or stockroom</option><option>Fast food or café</option><option>Online sales</option><option>Other</option></select>
+        </div>
+        <div class="field">
+          <label for="demo-note">Comment <span class="optional">(optional)</span></label>
+          <textarea id="demo-note" name="note" rows="2" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <div class="modal-trust"><svg class="icon"><use href="#i-shield"/></svg><span>14-day free trial · no bank card required</span></div>
+      </form>
+      <div class="demo-result" id="demo-result" hidden tabindex="-1"></div>
+    </div>
+  </div>
 </body>
 </html>

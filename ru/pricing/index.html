@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9fb">
-  <meta name="description" content="Выберите подходящий тариф для магазина: небольшой стартовый платёж с абонплатой или разовая покупка без ежемесячных платежей.">
-  <meta property="og:title" content="Цены Sellary — абонплата или покупка навсегда">
-  <meta property="og:description" content="Выберите подходящий тариф для магазина: небольшой стартовый платёж с абонплатой или разовая покупка без ежемесячных платежей.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Сравнение тарифов Start, Business и Pro: лицензия с абонплатой или покупка навсегда.">
+  <meta property="og:title" content="Тарифы и сравнение планов Sellary">
+  <meta property="og:description" content="Сравнение тарифов Start, Business и Pro: лицензия с абонплатой или покупка навсегда.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://alisherrik.github.io/Sellary/assets/social.png">
   <meta property="og:url" content="https://alisherrik.github.io/Sellary/ru/pricing/">
@@ -22,13 +22,14 @@
   <script>try{if(localStorage.getItem('sellary-ui-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
   <link rel="stylesheet" href="../../styles.css">
   <script src="../../script.js" defer></script>
-  <title>Цены Sellary — абонплата или покупка навсегда</title>
+  <title>Тарифы и сравнение планов Sellary</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6M4 11v10h16V11M9 21v-7h6v7M3 9c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0Z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5M12 13v9M7 5.8l9 5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-5m5 5V6m5 10v-8"/></symbol>
@@ -37,7 +38,6 @@
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L4 6a2 2 0 0 0-1 2v11a2 2 0 0 0 2 2h15V8H5M20 12h-6v5h6m-3-2.5h.01"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 16V4h12v12H3Zm12-9h4l3 5v4h-7M1 16h2m4 0h10"/><circle cx="6" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-10 4a5 5 0 0 1 6 0M12 20h.01"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></symbol>
   <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m22 3-4 18-6-5-4 4v-7L22 3ZM2 10l20-7L8 13l-6-3Z"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
@@ -52,23 +52,27 @@
 
   <header class="header">
     <div class="container nav-bar">
-      <a class="brand" href="../"><img src="../../assets/mark.svg" width="28" height="28" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="../"><img src="../../assets/mark.svg" width="26" height="26" alt="">sellary<span class="brand-dot">.</span></a>
 
       <nav class="nav-links" id="nav-links" aria-label="Main">
         <a href="../">Главная</a>
-        <a href="./" aria-current="page">Цены</a>
+        <a href="./" aria-current="page">Тарифы</a>
         <a href="../download/">Скачать</a>
         <a href="../../guide/">Инструкция</a>
       </nav>
 
       <div class="nav-right">
-        <div class="lang-switch" role="group" aria-label="Language"><a href="../../uz/pricing/" title="O‘zbek">UZ</a><a href="../../tj/pricing/" title="Тоҷикӣ">TJ</a><a href="./" title="Русский" aria-current="true">RU</a><a href="../../pricing/" title="English">EN</a></div>
-        <button type="button" class="theme-btn" id="theme-btn" aria-label="Сменить тему">
+        <div class="lang-select-wrap">
+          <svg class="icon lang-globe" aria-hidden="true"><use href="#i-globe"/></svg>
+          <select id="lang-select" class="lang-select" aria-label="Выбор языка"><option value="../../uz/pricing/">UZ · O‘zbek</option><option value="../../tj/pricing/">TJ · Тоҷикӣ</option><option value="./" selected>RU · Русский</option><option value="../../pricing/">EN · English</option></select>
+          <svg class="icon lang-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </div>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Тема">
           <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
         <a class="nav-signin" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Войти</a>
-        <a class="btn btn-primary nav-cta" href="../#demo">14 дней бесплатно</a>
+        <button type="button" class="btn btn-primary btn-sm nav-cta" data-open-demo>Получить демо</button>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Меню">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
@@ -78,22 +82,22 @@
 
   <main id="main">
     <section class="container page-hero">
-      <span class="trial-pill"><span class="trial-dot"></span>14 дней бесплатно</span>
-      <h1>Простые и честные цены.</h1>
-      <p>Выберите, как удобнее платить: меньше на старте с небольшой абонплатой или один раз купить программу без ежемесячных платежей.</p>
+      <span class="badge-pill"><span class="badge-dot"></span>14 дней тарифа Business бесплатно</span>
+      <h1>Тарифы и цены.</h1>
+      <p>Выберите подходящий план и удобный способ оплаты: меньше на старте с абонплатой или покупка навсегда без ежемесячных платежей.</p>
     </section>
 
-    <section class="container section-tight">
+    <section class="container" style="padding-bottom:44px">
       <div class="card pricing-bar">
-        <div class="seg-group" role="group"><button type="button" class="seg-btn active" data-pay-mode="all">Оба варианта</button><button type="button" class="seg-btn" data-pay-mode="monthly">С абонплатой</button><button type="button" class="seg-btn" data-pay-mode="once">Покупка навсегда</button></div>
+        <div class="seg-group" role="group"><button type="button" class="seg-btn active" data-pay-mode="all">Оба способа</button><button type="button" class="seg-btn" data-pay-mode="monthly">С абонплатой</button><button type="button" class="seg-btn" data-pay-mode="once">Навсегда</button></div>
         <div class="reg-stepper">
-          <span class="reg-stepper-label">Сколько касс в магазине:</span>
+          <span class="reg-stepper-label">Количество касс:</span>
           <div class="stepper-ctrl">
             <button type="button" class="stepper-btn" id="reg-minus" aria-label="−">−</button>
             <span class="stepper-val" id="reg-val">1</span>
             <button type="button" class="stepper-btn" id="reg-plus" aria-label="+">+</button>
           </div>
-          <span class="reg-note">Доп. касса: +75 TJS/мес или +1 000 TJS один раз</span>
+          <span class="reg-note">Доп. касса: +75 TJS/мес или +1 000 TJS разово</span>
         </div>
       </div>
 
@@ -109,18 +113,18 @@
           <div class="price-box" data-price-kind="monthly">
             <div class="price-kind"><span>Лицензия + абонплата</span><span class="price-extra" data-extra="start"></span></div>
             <div class="price-main"><strong>1 500</strong> TJS</div>
-            <div class="price-sub">+ <strong data-mo="start">100</strong> TJS в месяц</div>
+            <div class="price-sub">+ <strong data-mo="start">100</strong> TJS / мес</div>
           </div>
           <div class="price-box" data-price-kind="once">
             <div class="price-kind"><span>Покупка навсегда</span><span class="price-extra" data-extra="start"></span></div>
             <div class="price-main"><strong data-once="start">5 000</strong> TJS</div>
             <div class="price-sub">без абонплаты</div>
           </div>
-          <ul class="simple-list"><li>Касса и кассовые смены</li><li>История продаж и возвраты</li><li>Покупатели и книга долгов (насия)</li><li>Товары, ревизия и списания</li><li>Деньги: наличная касса и банк/карты</li></ul>
-          <a class="btn btn-secondary" href="../?plan=start#demo" data-plan-link="start" data-base-href="../">Выбрать тариф <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <ul class="simple-list"><li>Касса и кассовые смены</li><li>История продаж и возвраты</li><li>Покупатели и долги (насия)</li><li>Товары, ревизия и списания</li><li>Наличная касса и банк/карты</li></ul>
+          <button type="button" class="btn btn-secondary" data-open-demo data-plan="Start">Получить демо <svg class="icon"><use href="#i-arrow"/></svg></button>
         </article>
         <article class="card plan-card plan-popular">
-          <span class="popular-tag">Выбирают чаще</span>
+          <span class="popular-tag">Популярный</span>
           <h3>Business</h3>
           <p class="plan-desc">Магазин, минимаркет, кафе, склад</p>
           <div class="plan-caps">
@@ -130,20 +134,20 @@
           <div class="price-box" data-price-kind="monthly">
             <div class="price-kind"><span>Лицензия + абонплата</span><span class="price-extra" data-extra="business"></span></div>
             <div class="price-main"><strong>3 000</strong> TJS</div>
-            <div class="price-sub">+ <strong data-mo="business">200</strong> TJS в месяц</div>
+            <div class="price-sub">+ <strong data-mo="business">200</strong> TJS / мес</div>
           </div>
           <div class="price-box" data-price-kind="once">
             <div class="price-kind"><span>Покупка навсегда</span><span class="price-extra" data-extra="business"></span></div>
             <div class="price-main"><strong data-once="business">10 000</strong> TJS</div>
             <div class="price-sub">без абонплаты</div>
           </div>
-          <ul class="simple-list"><li>Всё, что есть в «Start»</li><li>Поставщики и заказы на закупку</li><li>Приход товара по реальной цене закупа</li><li>Отчёты, чистая прибыль и дашборд</li></ul>
-          <a class="btn btn-primary" href="../?plan=business#demo" data-plan-link="business" data-base-href="../">Выбрать тариф <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <ul class="simple-list"><li>Всё из тарифа «Start»</li><li>Поставщики и заказы на закупку</li><li>Приход по реальной цене закупа</li><li>Отчёты о чистой прибыли и дашборд</li></ul>
+          <button type="button" class="btn btn-primary" data-open-demo data-plan="Business">Получить демо <svg class="icon"><use href="#i-arrow"/></svg></button>
         </article>
         <article class="card plan-card">
           
           <h3>Pro</h3>
-          <p class="plan-desc">Несколько точек, опт и онлайн-продажи</p>
+          <p class="plan-desc">Сеть точек, опт и онлайн-продажи</p>
           <div class="plan-caps">
             <span>Кассы: <strong>5</strong></span>
             <span>Сотрудники: <strong>∞</strong></span>
@@ -151,40 +155,79 @@
           <div class="price-box" data-price-kind="monthly">
             <div class="price-kind"><span>Лицензия + абонплата</span><span class="price-extra" data-extra="pro"></span></div>
             <div class="price-main"><strong>6 000</strong> TJS</div>
-            <div class="price-sub">+ <strong data-mo="pro">400</strong> TJS в месяц</div>
+            <div class="price-sub">+ <strong data-mo="pro">400</strong> TJS / мес</div>
           </div>
           <div class="price-box" data-price-kind="once">
             <div class="price-kind"><span>Покупка навсегда</span><span class="price-extra" data-extra="pro"></span></div>
             <div class="price-main"><strong data-once="pro">20 000</strong> TJS</div>
             <div class="price-sub">без абонплаты</div>
           </div>
-          <ul class="simple-list"><li>Всё, что есть в «Business»</li><li>Telegram-магазин и онлайн-заказы</li><li>Подключение ИИ-помощника (MCP)</li><li>Сотрудников без ограничений</li></ul>
-          <a class="btn btn-secondary" href="../?plan=pro#demo" data-plan-link="pro" data-base-href="../">Выбрать тариф <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <ul class="simple-list"><li>Всё из тарифа «Business»</li><li>Telegram-магазин и онлайн-заказы</li><li>Подключение ИИ-помощника (MCP)</li><li>Сотрудников без ограничений</li></ul>
+          <button type="button" class="btn btn-secondary" data-open-demo data-plan="Pro">Получить демо <svg class="icon"><use href="#i-arrow"/></svg></button>
         </article>
+      </div>
+
+      <!-- Full Feature-by-Feature Tariff Comparison Matrix -->
+      <div class="matrix-section" id="compare">
+        <div class="matrix-head">
+          <h2>Сравнение тарифов</h2>
+        </div>
+        <div class="card matrix-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Возможности</th>
+                <th>Start</th>
+                <th class="col-hot">Business</th>
+                <th>Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="matrix-group-row"><td colspan="4">Основные лимиты</td></tr><tr><td>Включено касс</td><td><span class="m-val">1</span></td><td class="col-hot"><span class="m-val">3</span></td><td><span class="m-val">5</span></td></tr><tr><td>Сотрудники (пользователи)</td><td><span class="m-val">3</span></td><td class="col-hot"><span class="m-val">10</span></td><td><span class="m-val">Без лимита</span></td></tr><tr><td>Подключение доп. кассы</td><td><span class="m-val">+75 TJS/мес</span></td><td class="col-hot"><span class="m-val">+75 TJS/мес</span></td><td><span class="m-val">+75 TJS/мес</span></td></tr><tr class="matrix-group-row"><td colspan="4">Касса и продажи</td></tr><tr><td>Касса для Windows и Android (работает без интернета)</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Наличные, карта и смешанная оплата в одном чеке</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>База клиентов и учёт долгов (насия)</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Кассовые смены, история чеков и возвраты</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr class="matrix-group-row"><td colspan="4">Склад и закупки</td></tr><tr><td>Каталог товаров, штрихкоды и инвентаризация</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Списание брака и порчи</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>База поставщиков и заказы на закупку</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Приёмка товара по реальной закупочной цене (себестоимость)</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr class="matrix-group-row"><td colspan="4">Финансы, аналитика и онлайн</td></tr><tr><td>Учёт наличной кассы, карт и переводов</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Отчёты о чистой прибыли, аналитика и дашборд</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Интернет-витрина в Telegram и приём заказов</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-no">—</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Подключение ИИ-помощника (MCP-коннектор)</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-no">—</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr>
+              <tr>
+                <td></td>
+                <td><button type="button" class="btn btn-secondary btn-sm" data-open-demo data-plan="Start">Получить демо</button></td>
+                <td class="col-hot"><button type="button" class="btn btn-primary btn-sm" data-open-demo data-plan="Business">Получить демо</button></td>
+                <td><button type="button" class="btn btn-secondary btn-sm" data-open-demo data-plan="Pro">Получить демо</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card compare-wrap">
         <table class="compare-table">
-          <thead><tr><th>Что сравниваем</th><th>Лицензия + абонплата</th><th>Покупка навсегда</th></tr></thead>
-          <tbody><tr><th scope="row">Платёж на старте</th><td>от <strong>1 500</strong> TJS</td><td>от <strong>5 000</strong> TJS</td></tr><tr><th scope="row">Каждый месяц</th><td>от <strong>100</strong> TJS</td><td>без абонплаты</td></tr><tr><th scope="row">Обновления и помощь</th><td>всегда включены</td><td>6 месяцев включены, дальше от 1 000 TJS в год или по обращению</td></tr><tr><th scope="row">Кому удобнее</th><td>если хотите меньше платить в начале</td><td>если не хотите платить каждый месяц</td></tr></tbody>
+          <thead><tr><th>Условия</th><th>Лицензия + абонплата</th><th>Покупка навсегда</th></tr></thead>
+          <tbody><tr><th scope="row">На старте</th><td>от <strong>1 500</strong> TJS</td><td>от <strong>5 000</strong> TJS</td></tr><tr><th scope="row">Ежемесячно</th><td>от <strong>100</strong> TJS</td><td>без абонплаты</td></tr><tr><th scope="row">Обновления и поддержка</th><td>всегда включены</td><td>6 мес. включены, далее от 1 000 TJS/год или по обращению</td></tr><tr><th scope="row">Кому подходит</th><td>меньше вложений на старте</td><td>без ежемесячных платежей</td></tr></tbody>
         </table>
       </div>
     </section>
 
-    <section class="section container">
-      <div class="section-head">
-        <h2>Вопросы про оплату и тарифы</h2>
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Частые вопросы</h2>
+        </div>
+        <div class="faq-grid"><details><summary>Можно попробовать бесплатно до оплаты?</summary><p>Да, первые 14 дней вам доступны все возможности тарифа «Business» бесплатно.</p></details><details><summary>Нужно ли покупать специальное оборудование?</summary><p>Нет, достаточно компьютера на Windows или смартфона на Android. На телефоне штрихкоды сканирует камера.</p></details><details><summary>Можно ли потом докупить кассу или сменить тариф?</summary><p>Да, в любой момент можно добавить кассу или перейти на старший тариф.</p></details><details><summary>Что будет через 6 месяцев при разовой покупке?</summary><p>Программа продолжает работать без ограничений. Поддержку можно продлить на год (от 1 000 TJS) или оплачивать разово (100 / 250 TJS). Ошибки исправляются бесплатно всегда.</p></details></div>
       </div>
-      <div class="faq-grid"><details><summary>Можно сначала попробовать бесплатно?</summary><p>Да. Первые 14 дней вам доступны все функции тарифа «Business» бесплатно. Спокойно проверяете в работе и только потом решаете.</p></details><details><summary>Нужно покупать дорогое кассовое оборудование?</summary><p>Нет. Подойдёт обычный компьютер/ноутбук с Windows или телефон на Android. На телефоне штрихкоды читает встроенная камера.</p></details><details><summary>Можно потом докупить кассу или сменить тариф?</summary><p>Да, в любой момент можно подключить дополнительную кассу (75 TJS/мес или 1 000 TJS разово) или перейти на старший тариф.</p></details><details><summary>Что будет через 6 месяцев при покупке навсегда?</summary><p>Программа продолжает работать у вас без ограничений. Для обновлений и помощи можно взять годовой пакет (от 1 000 TJS) или обращаться разово (удалённо 100 TJS, выезд 250 TJS). Ошибки в программе исправляются бесплатно всегда.</p></details></div>
+    </section>
+    <section class="section container" id="demo">
+      <div class="cta-banner">
+        <div>
+          <h2>Попробуйте Sellary на своём магазине 14 дней бесплатно</h2>
+          <p>Настроим кабинет вашей компании, покажем кассу в работе и поможем обучить продавцов.</p>
+        </div>
+        <button type="button" class="btn btn-white" data-open-demo>Получить демо <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
     </section>
   </main>
 
   <footer class="footer-wrap">
     <div class="container footer">
-      <a class="brand" href="../"><img src="../../assets/mark.svg" width="24" height="24" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="../"><img src="../../assets/mark.svg" width="23" height="23" alt="">sellary<span class="brand-dot">.</span></a>
       <nav class="footer-links" aria-label="Footer">
         <a href="../">Главная</a>
-        <a href="./">Цены</a>
+        <a href="./">Тарифы</a>
         <a href="../download/">Скачать</a>
         <a href="../../guide/">Инструкция</a>
         <a href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Войти</a>
@@ -195,5 +238,41 @@
       </div>
     </div>
   </footer>
+
+  <!-- Billz-Style Demo Request Modal -->
+  <div class="modal-backdrop" id="demo-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Закрыть">✕</button>
+      <div class="modal-head">
+        <span class="badge-pill" style="margin-bottom:4px"><span class="badge-dot"></span>14 дней тарифа Business бесплатно</span>
+        <h2 id="demo-modal-title">Получить бесплатное демо</h2>
+        <p>Оставьте имя и телефон — покажем систему на примере вашего магазина и поможем выбрать тариф.</p>
+      </div>
+      <div class="selected-plan-chip" id="selected-plan-chip" hidden></div>
+      <form class="demo-form" id="demo-form" novalidate>
+        <div class="field">
+          <label for="demo-name">Ваше имя</label>
+          <input id="demo-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          <span class="field-error" id="demo-name-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-phone">Номер телефона</label>
+          <input id="demo-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="+992">
+          <span class="field-error" id="demo-phone-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-shop">Тип магазина</label>
+          <select id="demo-shop" name="shop"><option>Магазин у дома или продуктовый</option><option>Минимаркет с несколькими кассами</option><option>Опт или склад</option><option>Фастфуд или кафе</option><option>Онлайн-продажи</option><option>Другое</option></select>
+        </div>
+        <div class="field">
+          <label for="demo-note">Комментарий <span class="optional">(необязательно)</span></label>
+          <textarea id="demo-note" name="note" rows="2" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Получить демо <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <div class="modal-trust"><svg class="icon"><use href="#i-shield"/></svg><span>14 дней бесплатно · без привязки банковской карты</span></div>
+      </form>
+      <div class="demo-result" id="demo-result" hidden tabindex="-1"></div>
+    </div>
+  </div>
 </body>
 </html>

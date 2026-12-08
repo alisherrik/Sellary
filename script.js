@@ -80,16 +80,17 @@ const I18N = {
     noAsset: 'Opens the official GitHub release page',
     errName: 'Please enter your name.',
     errPhone: 'Please enter a valid phone number (at least 7 digits).',
-    msgHello: 'Hello! I would like to try Sellary.',
+    msgHello: 'Hello! I would like a free demo of Sellary.',
     msgName: 'Name',
     msgShop: 'Shop type',
     msgPhone: 'Phone',
+    msgPlan: 'Selected plan',
     msgNote: 'Note',
     msgSubject: 'Sellary demo request',
     email: 'Email',
-    readyTitle: 'Your request text is ready',
+    readyTitle: 'Your request is ready',
     sendTap: 'Send in one tap:',
-    copyHint: 'Copy this text and send it to us:',
+    copyHint: 'Copy this message and send it to us:',
     copyBtn: 'Copy text',
     copied: 'Copied ✓'
   },
@@ -159,14 +160,15 @@ const I18N = {
     noAsset: 'Откроется страница выпусков на GitHub',
     errName: 'Пожалуйста, напишите ваше имя.',
     errPhone: 'Укажите номер телефона (не меньше 7 цифр).',
-    msgHello: 'Здравствуйте! Хочу попробовать Sellary.',
+    msgHello: 'Здравствуйте! Хочу получить демо Sellary.',
     msgName: 'Имя',
     msgShop: 'Магазин',
     msgPhone: 'Телефон',
+    msgPlan: 'Выбранный тариф',
     msgNote: 'Комментарий',
-    msgSubject: 'Заявка на Sellary',
+    msgSubject: 'Заявка на демо Sellary',
     email: 'Почта',
-    readyTitle: 'Текст заявки готов',
+    readyTitle: 'Заявка готова',
     sendTap: 'Отправьте в одно нажатие:',
     copyHint: 'Скопируйте текст и отправьте нам:',
     copyBtn: 'Скопировать текст',
@@ -237,15 +239,16 @@ const I18N = {
     verSize: (v, s) => 'Versiya ' + v + ' · ' + s + ' MB',
     noAsset: 'GitHub’dagi rasmiy yuklash sahifasi ochiladi',
     errName: 'Iltimos, ismingizni yozing.',
-    errPhone: 'Telefon raqamingizni to‘liq kiriting (kamida 7 ta raqam).',
-    msgHello: 'Assalomu alaykum! Sellary dasturini sinab ko‘rmoqchiman.',
+    errPhone: 'Telefon raqamingizni kiriting (kamida 7 ta raqam).',
+    msgHello: 'Assalomu alaykum! Sellary dasturi bo‘yicha bepul demo olmoqchiman.',
     msgName: 'Ism',
     msgShop: 'Do‘kon turi',
     msgPhone: 'Telefon',
+    msgPlan: 'Tanlangan tarif',
     msgNote: 'Izoh',
     msgSubject: 'Sellary demo so‘rovi',
     email: 'Email',
-    readyTitle: 'So‘rov matni tayyor',
+    readyTitle: 'So‘rovingiz tayyor',
     sendTap: 'Bir bosishda yuboring:',
     copyHint: 'Matndan nusxa olib bizga yuboring:',
     copyBtn: 'Matndan nusxa olish',
@@ -317,14 +320,15 @@ const I18N = {
     noAsset: 'Саҳифаи расмии GitHub кушода мешавад',
     errName: 'Лутфан номи худро нависед.',
     errPhone: 'Рақами телефонро пурра ворид кунед (на камтар аз 7 рақам).',
-    msgHello: 'Ассалому алайкум! Мехоҳам барномаи Sellary-ро санҷам.',
+    msgHello: 'Ассалому алайкум! Мехоҳам намоиши ройгони (демо) Sellary-ро гирам.',
     msgName: 'Ном',
     msgShop: 'Намуди мағоза',
     msgPhone: 'Телефон',
+    msgPlan: 'Тарофаи интихобшуда',
     msgNote: 'Эзоҳ',
-    msgSubject: 'Дархости Sellary',
+    msgSubject: 'Дархости демои Sellary',
     email: 'Почта',
-    readyTitle: 'Матни дархост омода шуд',
+    readyTitle: 'Дархости шумо омода шуд',
     sendTap: 'Бо як пахш фиристед:',
     copyHint: 'Матнро нусхабардорӣ карда ба мо фиристед:',
     copyBtn: 'Нусхабардории матн',
@@ -337,7 +341,15 @@ const money = cents => (cents / 100).toFixed(2).replace('.', useComma ? ',' : '.
 const fmtInt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
 
-// --- 1. Theme Switch (Calm Light Default / Quiet Dark Optional) ----------------------
+// --- 1. Language <select> Switcher ---------------------------------------------------
+const langSelect = document.getElementById('lang-select');
+if (langSelect) {
+  langSelect.addEventListener('change', () => {
+    if (langSelect.value) location.href = langSelect.value;
+  });
+}
+
+// --- 2. Theme Switch (Light Default / Dark Optional) ---------------------------------
 function applyTheme(mode) {
   const next = mode === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = next;
@@ -349,14 +361,11 @@ try {
 } catch (e) {
   applyTheme('light');
 }
-const themeBtn = document.getElementById('theme-btn');
-if (themeBtn) {
-  themeBtn.addEventListener('click', () => {
-    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-  });
-}
+document.getElementById('theme-btn')?.addEventListener('click', () => {
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+});
 
-// --- 2. Mobile Menu ------------------------------------------------------------------
+// --- 3. Mobile Menu ------------------------------------------------------------------
 const menuBtn = document.getElementById('menu-btn');
 const navLinks = document.getElementById('nav-links');
 if (menuBtn && navLinks) {
@@ -377,7 +386,7 @@ if (menuBtn && navLinks) {
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// --- 3. Home Page: Simple Clean Kassa Preview ----------------------------------------
+// --- 4. Home Page: Compact Kassa Preview ---------------------------------------------
 const posGrid = document.getElementById('pos-grid');
 const posLines = document.getElementById('pos-lines');
 if (posGrid && posLines) {
@@ -496,7 +505,7 @@ if (posGrid && posLines) {
   renderPos();
 }
 
-// --- 4. Home Page: 5 Shop Jobs Tabs --------------------------------------------------
+// --- 5. Home Page: 5 Shop Jobs Tabs --------------------------------------------------
 const jobPanel = document.getElementById('job-panel');
 const jobTabs = document.querySelectorAll('[data-job-tab]');
 if (jobPanel && jobTabs.length) {
@@ -504,8 +513,7 @@ if (jobPanel && jobTabs.length) {
     const j = L.jobs[key];
     if (!j) return;
     jobTabs.forEach(btn => {
-      const on = btn.dataset.jobTab === key;
-      btn.setAttribute('aria-selected', String(on));
+      btn.setAttribute('aria-selected', String(btn.dataset.jobTab === key));
     });
     jobPanel.innerHTML = '<div class="tab-copy">'
       + '<h3>' + j.title + '</h3>'
@@ -522,45 +530,45 @@ if (jobPanel && jobTabs.length) {
   selectJob('sale');
 }
 
-// --- 5. Pricing Page: Mode Switch & Register Stepper ---------------------------------
+// --- 6. Pricing Page: Mode Switch & Register Stepper ---------------------------------
+let currentRegs = 1;
+let currentPayMode = 'all';
+
 const regValEl = document.getElementById('reg-val');
 if (regValEl) {
   const PLANS = {
-    start: { label: 'Start', inc: 1, up: 1500, mo: 100, once: 5000 },
-    business: { label: 'Business', inc: 3, up: 3000, mo: 200, once: 10000 },
-    pro: { label: 'Pro', inc: 5, up: 6000, mo: 400, once: 20000 }
+    start: { inc: 1, mo: 100, once: 5000 },
+    business: { inc: 3, mo: 200, once: 10000 },
+    pro: { inc: 5, mo: 400, once: 20000 }
   };
-  let regs = 1;
-  let mode = 'all';
 
   const renderPrices = () => {
-    regValEl.textContent = String(regs);
+    regValEl.textContent = String(currentRegs);
     Object.entries(PLANS).forEach(([key, cfg]) => {
-      const extra = Math.max(0, regs - cfg.inc);
+      const extra = Math.max(0, currentRegs - cfg.inc);
       const moEl = document.querySelector('[data-mo="' + key + '"]');
       const onEl = document.querySelector('[data-once="' + key + '"]');
       const exEls = document.querySelectorAll('[data-extra="' + key + '"]');
-      const btnEl = document.querySelector('[data-plan-link="' + key + '"]');
       if (moEl) moEl.textContent = fmtInt(cfg.mo + extra * 75);
       if (onEl) onEl.textContent = fmtInt(cfg.once + extra * 1000);
       exEls.forEach(el => { el.textContent = extra > 0 ? L.extraReg(extra) : ''; });
-      if (btnEl) {
-        const base = btnEl.dataset.baseHref || '../';
-        btnEl.href = base + '?plan=' + key + '&regs=' + regs + '&mode=' + (mode === 'once' ? 'once' : 'monthly') + '#demo';
-      }
     });
     document.querySelectorAll('[data-price-kind]').forEach(box => {
       const kind = box.dataset.priceKind;
-      box.classList.toggle('is-focus', mode !== 'all' && kind === mode);
-      box.classList.toggle('is-muted', mode !== 'all' && kind !== mode);
+      box.classList.toggle('is-focus', currentPayMode !== 'all' && kind === currentPayMode);
+      box.classList.toggle('is-muted', currentPayMode !== 'all' && kind !== currentPayMode);
     });
   };
 
-  document.getElementById('reg-minus')?.addEventListener('click', () => { if (regs > 1) { regs -= 1; renderPrices(); } });
-  document.getElementById('reg-plus')?.addEventListener('click', () => { if (regs < 10) { regs += 1; renderPrices(); } });
+  document.getElementById('reg-minus')?.addEventListener('click', () => {
+    if (currentRegs > 1) { currentRegs -= 1; renderPrices(); }
+  });
+  document.getElementById('reg-plus')?.addEventListener('click', () => {
+    if (currentRegs < 10) { currentRegs += 1; renderPrices(); }
+  });
   document.querySelectorAll('[data-pay-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
-      mode = btn.dataset.payMode;
+      currentPayMode = btn.dataset.payMode;
       document.querySelectorAll('[data-pay-mode]').forEach(b => b.classList.toggle('active', b === btn));
       renderPrices();
     });
@@ -568,7 +576,7 @@ if (regValEl) {
   renderPrices();
 }
 
-// --- 6. Download Page: GitHub Releases Auto-Resolver ---------------------------------
+// --- 7. Download Page: GitHub Releases Auto-Resolver ---------------------------------
 const ASSET_PATTERNS = { windows: /_x64-setup\.exe$/i, android: /-arm64\.apk$/i };
 function applyRelease(release) {
   const version = String(release.tag_name || '').replace(/^v/i, '');
@@ -614,21 +622,59 @@ async function loadRelease() {
 if (document.querySelector('[data-release]')) loadRelease();
 if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('is-android');
 
-// --- 7. Demo Form & Plan Query Prefill -----------------------------------------------
+// --- 8. Billz-Style Demo Modal & Message Builder -------------------------------------
+const modalBackdrop = document.getElementById('demo-modal-backdrop');
+const modalCloseBtn = document.getElementById('modal-close');
 const demoForm = document.getElementById('demo-form');
-if (demoForm) {
-  try {
-    const params = new URLSearchParams(location.search);
-    const planParam = params.get('plan');
-    if (planParam && demoForm.elements.note && !demoForm.elements.note.value) {
-      const planNames = { start: 'Start', business: 'Business', pro: 'Pro' };
-      const pName = planNames[planParam] || planParam;
-      const regs = params.get('regs') || '1';
-      const mLabel = params.get('mode') === 'once' ? L.planOnce : L.planMonthly;
-      demoForm.elements.note.value = L.prefill(pName, regs, mLabel);
-    }
-  } catch (e) { /* ignore */ }
+const planChip = document.getElementById('selected-plan-chip');
+let selectedPlanSummary = '';
+let lastTrigger = null;
 
+function openDemoModal(planName, triggerEl) {
+  if (!modalBackdrop) return;
+  lastTrigger = triggerEl || document.activeElement;
+  if (planName) {
+    const mLabel = currentPayMode === 'once' ? L.planOnce : L.planMonthly;
+    selectedPlanSummary = L.prefill(planName, currentRegs, mLabel);
+    if (planChip) {
+      planChip.textContent = selectedPlanSummary;
+      planChip.hidden = false;
+    }
+  } else {
+    selectedPlanSummary = '';
+    if (planChip) planChip.hidden = true;
+  }
+  modalBackdrop.hidden = false;
+  document.body.classList.add('modal-open');
+  setTimeout(() => document.getElementById('demo-name')?.focus(), 30);
+}
+
+function closeDemoModal() {
+  if (!modalBackdrop || modalBackdrop.hidden) return;
+  modalBackdrop.hidden = true;
+  document.body.classList.remove('modal-open');
+  if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+}
+
+document.addEventListener('click', e => {
+  const trigger = e.target.closest('[data-open-demo]');
+  if (trigger) {
+    e.preventDefault();
+    openDemoModal(trigger.dataset.plan || '', trigger);
+  }
+});
+
+modalCloseBtn?.addEventListener('click', closeDemoModal);
+modalBackdrop?.addEventListener('click', e => {
+  if (e.target === modalBackdrop) closeDemoModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && modalBackdrop && !modalBackdrop.hidden) closeDemoModal();
+});
+
+if (location.hash === '#demo') openDemoModal('');
+
+if (demoForm) {
   const enc = encodeURIComponent;
   const contactLinks = message => {
     const links = [];
@@ -642,14 +688,6 @@ if (demoForm) {
   };
   const escapeHtml = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const linkHtml = (l, cls) => '<a class="' + cls + '" href="' + l.href.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">' + l.label + '</a>';
-
-  const direct = contactLinks('');
-  if (direct.length) {
-    const dlEl = document.getElementById('demo-direct-links');
-    const dwEl = document.getElementById('demo-direct');
-    if (dlEl) dlEl.innerHTML = direct.map(l => linkHtml(l, 'link-arrow')).join(' · ');
-    if (dwEl) dwEl.hidden = false;
-  }
 
   const setErr = (input, msg) => {
     const err = document.getElementById(input.id + '-error');
@@ -666,23 +704,27 @@ if (demoForm) {
     const okName = setErr(name, name.value.trim() ? '' : L.errName);
     const okPhone = setErr(phone, /^[\d\s()+-]+$/.test(phone.value.trim()) && digits >= 7 ? '' : L.errPhone);
     if (!okName || !okPhone) { (okName ? phone : name).focus(); return; }
+
     const note = demoForm.elements.note.value.trim();
-    const message = [
+    const lines = [
       L.msgHello,
       L.msgName + ': ' + name.value.trim(),
-      L.msgShop + ': ' + demoForm.elements.shop.value,
-      L.msgPhone + ': ' + phone.value.trim()
-    ].concat(note ? [L.msgNote + ': ' + note] : []).join('\n');
+      L.msgPhone + ': ' + phone.value.trim(),
+      L.msgShop + ': ' + demoForm.elements.shop.value
+    ];
+    if (selectedPlanSummary) lines.push(L.msgPlan + ': ' + selectedPlanSummary);
+    if (note) lines.push(L.msgNote + ': ' + note);
+    const message = lines.join('\n');
 
     const links = contactLinks(message);
     const result = document.getElementById('demo-result');
     if (!result) return;
     result.innerHTML = '<strong>' + L.readyTitle + '</strong>'
       + (links.length
-        ? '<p>' + L.sendTap + '</p><div class="demo-channels">' + links.map(l => linkHtml(l, 'btn btn-primary')).join('') + '</div>'
+        ? '<p>' + L.sendTap + '</p><div class="demo-channels">' + links.map(l => linkHtml(l, 'btn btn-primary btn-sm')).join('') + '</div>'
         : '<p>' + L.copyHint + '</p>')
       + '<pre class="demo-message">' + escapeHtml(message) + '</pre>'
-      + '<button type="button" class="btn btn-secondary demo-copy-btn">' + icon('copy') + '<span>' + L.copyBtn + '</span></button>';
+      + '<button type="button" class="btn btn-secondary btn-sm demo-copy-btn">' + icon('copy') + '<span>' + L.copyBtn + '</span></button>';
     result.hidden = false;
     result.focus();
     result.querySelector('.demo-copy-btn').addEventListener('click', async ev => {

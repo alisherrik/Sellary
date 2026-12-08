@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9fb">
-  <meta name="description" content="Sell from a computer or phone, see stock left, track customer debts and daily profit. Keeps selling even when the internet drops.">
-  <meta property="og:title" content="Sellary — simple till, stock and customer debt app for shops">
-  <meta property="og:description" content="Sell from a computer or phone, see stock left, track customer debts and daily profit. Keeps selling even when the internet drops.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Sell from a computer or phone, track stock left, customer debts and clean profit. Keeps selling even offline.">
+  <meta property="og:title" content="Sellary — simple till, stock and debt tracking for shops">
+  <meta property="og:description" content="Sell from a computer or phone, track stock left, customer debts and clean profit. Keeps selling even offline.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://alisherrik.github.io/Sellary/assets/social.png">
   <meta property="og:url" content="https://alisherrik.github.io/Sellary/">
@@ -22,13 +22,14 @@
   <script>try{if(localStorage.getItem('sellary-ui-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
   <link rel="stylesheet" href="./styles.css">
   <script src="./script.js" defer></script>
-  <title>Sellary — simple till, stock and customer debt app for shops</title>
+  <title>Sellary — simple till, stock and debt tracking for shops</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6M4 11v10h16V11M9 21v-7h6v7M3 9c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0Z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5M12 13v9M7 5.8l9 5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-5m5 5V6m5 10v-8"/></symbol>
@@ -37,7 +38,6 @@
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L4 6a2 2 0 0 0-1 2v11a2 2 0 0 0 2 2h15V8H5M20 12h-6v5h6m-3-2.5h.01"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 16V4h12v12H3Zm12-9h4l3 5v4h-7M1 16h2m4 0h10"/><circle cx="6" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-10 4a5 5 0 0 1 6 0M12 20h.01"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></symbol>
   <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m22 3-4 18-6-5-4 4v-7L22 3ZM2 10l20-7L8 13l-6-3Z"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
@@ -52,7 +52,7 @@
 
   <header class="header">
     <div class="container nav-bar">
-      <a class="brand" href="./"><img src="./assets/mark.svg" width="28" height="28" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="./"><img src="./assets/mark.svg" width="26" height="26" alt="">sellary<span class="brand-dot">.</span></a>
 
       <nav class="nav-links" id="nav-links" aria-label="Main">
         <a href="./" aria-current="page">Overview</a>
@@ -62,13 +62,17 @@
       </nav>
 
       <div class="nav-right">
-        <div class="lang-switch" role="group" aria-label="Language"><a href="./uz/" title="O‘zbek">UZ</a><a href="./tj/" title="Тоҷикӣ">TJ</a><a href="./ru/" title="Русский">RU</a><a href="./" title="English" aria-current="true">EN</a></div>
-        <button type="button" class="theme-btn" id="theme-btn" aria-label="Toggle theme">
+        <div class="lang-select-wrap">
+          <svg class="icon lang-globe" aria-hidden="true"><use href="#i-globe"/></svg>
+          <select id="lang-select" class="lang-select" aria-label="Language"><option value="./uz/">UZ · O‘zbek</option><option value="./tj/">TJ · Тоҷикӣ</option><option value="./ru/">RU · Русский</option><option value="./" selected>EN · English</option></select>
+          <svg class="icon lang-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </div>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Theme">
           <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
         <a class="nav-signin" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Sign in</a>
-        <a class="btn btn-primary nav-cta" href="#demo">14 days free</a>
+        <button type="button" class="btn btn-primary btn-sm nav-cta" data-open-demo>Get a demo</button>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
@@ -77,82 +81,85 @@
   </header>
 
   <main id="main">
-    <section class="container hero">
-      <div>
-        <span class="trial-pill"><span class="trial-dot"></span>Try 14 days free</span>
-        <h1>Run your whole shop in one simple app.</h1>
-        <p class="hero-lead">Sell on a computer or phone, see what is left in stock, track customer debts and count your money. Even when the internet drops, the till keeps selling.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo">Start 14-day free trial <svg class="icon"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-secondary" href="./download/"><svg class="icon"><use href="#i-download"/></svg>Download the app</a>
-        </div>
-        <div class="hero-platforms">
-          <span><svg class="icon"><use href="#i-monitor"/></svg>Windows computer</span>
-          <span><svg class="icon"><use href="#i-phone"/></svg>Android phone</span>
-          <span><svg class="icon"><use href="#i-globe"/></svg>Web browser</span>
-        </div>
-      </div>
-
-      <div class="card pos-card">
-        <div class="pos-top">
-          <span class="pos-title"><img src="./assets/mark.svg" width="20" height="20" alt="">Sample till</span>
-          <button type="button" class="net-pill" id="net-pill"><i></i><span id="net-label">Online</span></button>
-        </div>
-        <div class="pos-body">
-          <div class="pos-catalog">
-            <div class="pos-hint">Tap an item below to add it to the receipt:</div>
-            <div class="pos-grid" id="pos-grid"></div>
+    <section class="container hero-wrap">
+      <div class="hero-box">
+        <div>
+          <span class="badge-pill"><span class="badge-dot"></span>14 days free · all Business features</span>
+          <h1>Run your whole shop in one simple app.</h1>
+          <p class="hero-lead">Sell on a computer or phone, see live stock, track customer debts and count your cash. Even when the internet drops, the till keeps working.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-demo>Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
+            <a class="btn btn-secondary" href="./download/"><svg class="icon"><use href="#i-download"/></svg>Download app</a>
           </div>
-          <div class="pos-receipt">
-            <div class="pos-receipt-head"><strong>Current receipt</strong><span id="pos-count">3 items</span></div>
-            <div class="pos-lines" id="pos-lines"></div>
-            <div class="pos-total-box">
-              <div class="pos-total-row"><span>Total</span><strong><span id="pos-total">50.00</span> <small>TJS</small></strong></div>
-              <button type="button" class="pos-pay-btn" id="pos-pay">Complete sale</button>
+          <div class="hero-chips">
+            <span class="hero-chip"><svg class="icon"><use href="#i-monitor"/></svg>Windows till</span>
+            <span class="hero-chip"><svg class="icon"><use href="#i-phone"/></svg>Android till</span>
+            <span class="hero-chip"><svg class="icon"><use href="#i-globe"/></svg>Web back office</span>
+          </div>
+        </div>
+
+        <div class="pos-card">
+          <div class="pos-top">
+            <span class="pos-title"><img src="./assets/mark.svg" width="18" height="18" alt="">Sample till</span>
+            <button type="button" class="net-pill" id="net-pill"><i></i><span id="net-label">Online</span></button>
+          </div>
+          <div class="pos-body">
+            <div class="pos-catalog">
+              <div class="pos-hint">Tap an item to add it to the receipt:</div>
+              <div class="pos-grid" id="pos-grid"></div>
+            </div>
+            <div class="pos-receipt">
+              <div class="pos-receipt-head"><strong>Current receipt</strong><span id="pos-count">3 items</span></div>
+              <div class="pos-lines" id="pos-lines"></div>
+              <div class="pos-total-box">
+                <div class="pos-total-row"><span>Total</span><strong><span id="pos-total">50.00</span> <small>TJS</small></strong></div>
+                <button type="button" class="pos-pay-btn" id="pos-pay">Complete sale</button>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="pos-status" id="pos-status" role="status">
-          <svg class="icon"><use href="#i-check"/></svg>
-          <span id="pos-status-text">Sales, stock and money update together.</span>
+          <div class="pos-status" id="pos-status" role="status">
+            <svg class="icon"><use href="#i-check"/></svg>
+            <span id="pos-status-text">Sales, stock and money update together.</span>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section container">
       <div class="section-head">
-        <h2>Built for everyday shops</h2>
+        <h2>Who is Sellary built for?</h2>
       </div>
       <div class="grid-4">
         <article class="card info-card">
           <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-shop"/></svg></span>
-          <h3>Neighborhood & grocery shops</h3>
-          <p>Quick search by barcode or name, sell by piece or weight, track customers who pay later.</p>
+          <h3>Grocery & local shops</h3>
+          <p>Fast barcode or name search, sell by piece or weight, record customer credit.</p>
         </article>
         <article class="card info-card">
           <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span>
-          <h3>Mini-markets with several tills</h3>
-          <p>Each till runs its own queue, while stock and money stay shared in one place.</p>
+          <h3>Mini-markets</h3>
+          <p>Separate sales queue on each till, while stock and cash stay unified.</p>
         </article>
         <article class="card info-card">
           <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span>
           <h3>Wholesale & stockrooms</h3>
-          <p>Sell by piece, pack or box, and record deliveries at their real purchase price.</p>
+          <p>Sell by piece, pack or box, and receive goods at real purchase cost.</p>
         </article>
         <article class="card info-card">
           <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg></span>
-          <h3>Shops selling online too</h3>
-          <p>A ready storefront inside Telegram — customer orders land in the same system.</p>
+          <h3>Online sellers</h3>
+          <p>Ready storefront inside Telegram — customer orders land directly in Sellary.</p>
         </article>
       </div>
     </section>
 
-    <section class="section container" id="features">
-      <div class="section-head">
-        <h2>5 everyday jobs of a shop — connected</h2>
-        <p>No heavy accounting jargon. Simple screens where every sale updates stock and cash automatically.</p>
-      </div>
-      <div class="tabs-bar" role="tablist">
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>5 everyday jobs of a shop — connected</h2>
+          <p>Zero accounting clutter. Simple screens where every sale updates stock and cash automatically.</p>
+        </div>
+        <div class="tabs-bar" role="tablist">
           <button type="button" class="tab-btn" role="tab" aria-selected="true" data-job-tab="sale">
             <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>Selling
           </button>
@@ -163,13 +170,14 @@
             <svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>Purchasing
           </button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-job-tab="debt">
-            <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Customer debts
+            <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Debts
           </button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-job-tab="money">
             <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>Money & profit
           </button>
+        </div>
+        <div class="card tab-panel" id="job-panel" role="tabpanel"></div>
       </div>
-      <div class="card tab-panel" id="job-panel" role="tabpanel"></div>
     </section>
 
     <section class="section container">
@@ -180,80 +188,56 @@
         <article class="card feature-box">
           <span class="icon-box"><svg class="icon"><use href="#i-wifi"/></svg></span>
           <h3>Internet drops? Keep selling.</h3>
-          <p>The Windows and Android tills save your catalog and receipts right on the device. Keep serving customers offline — receipts sync automatically once connection returns.</p>
+          <p>The Windows and Android tills keep your catalog and receipts on the device. Serve customers offline — receipts sync automatically when connection returns.</p>
           <a class="link-arrow" href="./download/">Download the till <svg class="icon"><use href="#i-arrow"/></svg></a>
         </article>
         <article class="card feature-box">
           <span class="icon-box"><svg class="icon"><use href="#i-telegram"/></svg></span>
           <h3>Your own Telegram shopfront</h3>
-          <p>Publish chosen products to a clean Telegram Mini App. Regular customers browse, fill a basket and order pickup or delivery without installing anything new.</p>
-          <a class="link-arrow" href="./pricing/">See plans & pricing <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <p>Publish chosen products to a clean Telegram Mini App. Shoppers browse, fill a basket and order pickup or delivery right inside Telegram.</p>
+          <a class="link-arrow" href="./pricing/">Compare plans <svg class="icon"><use href="#i-arrow"/></svg></a>
         </article>
       </div>
     </section>
 
-    <section class="section container">
-      <div class="section-head">
-        <h2>Easy to start in 3 simple steps</h2>
-      </div>
-      <div class="grid-3">
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Get started in 3 simple steps</h2>
+        </div>
+        <div class="grid-3">
         <article class="card step-card">
           <span class="step-num">1</span>
-          <h3>Leave a short request</h3>
-          <p>Share your name and phone. We show Sellary live and answer your questions in plain words.</p>
+          <h3>Book a quick demo</h3>
+          <p>We show Sellary live and answer your questions in plain everyday language.</p>
         </article>
         <article class="card step-card">
           <span class="step-num">2</span>
           <h3>We set up your shop</h3>
-          <p>We open your company workspace. Add products and sellers — every Business feature is free for 14 days.</p>
+          <p>We open your workspace. Add products and sellers — 14 days completely free.</p>
         </article>
         <article class="card step-card">
           <span class="step-num">3</span>
-          <h3>Install the till and sell</h3>
-          <p>Download the app on Windows or Android and sign in. Your catalog loads automatically.</p>
+          <h3>Install the till & sell</h3>
+          <p>Sign in on Windows or Android — your catalog downloads automatically.</p>
         </article>
+        </div>
       </div>
     </section>
-
     <section class="section container" id="demo">
-      <div class="demo-grid">
+      <div class="cta-banner">
         <div>
-          <h2>Want to see it on your shop?</h2>
-          <p style="margin-top:12px">Leave your name and phone number. We will get in touch, walk you through the till and help pick the right plan.</p>
-          <ul class="simple-list"><li>Live walkthrough on computer and phone</li><li>See how stock, debts and clean profit are tracked</li><li>14 days of the Business plan completely free</li></ul>
-          <p id="demo-direct" hidden style="margin-top:16px;font-size:14px">Or message us directly: <span id="demo-direct-links"></span></p>
+          <h2>Try Sellary in your shop free for 14 days</h2>
+          <p>We set up your workspace, walk you through the till live and help onboard your sellers.</p>
         </div>
-
-        <form class="card demo-form" id="demo-form" novalidate>
-          <div class="field">
-            <label for="demo-name">Your name</label>
-            <input id="demo-name" name="name" type="text" autocomplete="name" required maxlength="80">
-            <span class="field-error" id="demo-name-error"></span>
-          </div>
-          <div class="field">
-            <label for="demo-shop">Type of shop</label>
-            <select id="demo-shop" name="shop"><option>Neighborhood or grocery shop</option><option>Mini-market with several tills</option><option>Wholesale or stockroom</option><option>Fast food or café</option><option>Online sales</option><option>Other</option></select>
-          </div>
-          <div class="field">
-            <label for="demo-phone">Phone number</label>
-            <input id="demo-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="+992">
-            <span class="field-error" id="demo-phone-error"></span>
-          </div>
-          <div class="field">
-            <label for="demo-note">Anything to add <span class="optional">(optional)</span></label>
-            <textarea id="demo-note" name="note" rows="3" maxlength="500"></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Prepare message <svg class="icon"><use href="#i-arrow"/></svg></button>
-          <div class="demo-result" id="demo-result" hidden tabindex="-1"></div>
-          <p class="form-note">Nothing is sent automatically — we prepare a clean message that you send in your preferred app.</p>
-        </form>
+        <button type="button" class="btn btn-white" data-open-demo>Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
       </div>
     </section>
   </main>
 
   <footer class="footer-wrap">
     <div class="container footer">
-      <a class="brand" href="./"><img src="./assets/mark.svg" width="24" height="24" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="./"><img src="./assets/mark.svg" width="23" height="23" alt="">sellary<span class="brand-dot">.</span></a>
       <nav class="footer-links" aria-label="Footer">
         <a href="./">Overview</a>
         <a href="./pricing/">Pricing</a>
@@ -267,5 +251,41 @@
       </div>
     </div>
   </footer>
+
+  <!-- Billz-Style Demo Request Modal -->
+  <div class="modal-backdrop" id="demo-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      <div class="modal-head">
+        <span class="badge-pill" style="margin-bottom:4px"><span class="badge-dot"></span>14 days of Business free</span>
+        <h2 id="demo-modal-title">Get a free live demo</h2>
+        <p>Leave your name and phone — we will show Sellary on a real shop setup and help pick the right plan.</p>
+      </div>
+      <div class="selected-plan-chip" id="selected-plan-chip" hidden></div>
+      <form class="demo-form" id="demo-form" novalidate>
+        <div class="field">
+          <label for="demo-name">Your name</label>
+          <input id="demo-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          <span class="field-error" id="demo-name-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-phone">Phone number</label>
+          <input id="demo-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="+992">
+          <span class="field-error" id="demo-phone-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-shop">Type of shop</label>
+          <select id="demo-shop" name="shop"><option>Neighborhood or grocery shop</option><option>Mini-market with several tills</option><option>Wholesale or stockroom</option><option>Fast food or café</option><option>Online sales</option><option>Other</option></select>
+        </div>
+        <div class="field">
+          <label for="demo-note">Comment <span class="optional">(optional)</span></label>
+          <textarea id="demo-note" name="note" rows="2" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <div class="modal-trust"><svg class="icon"><use href="#i-shield"/></svg><span>14-day free trial · no bank card required</span></div>
+      </form>
+      <div class="demo-result" id="demo-result" hidden tabindex="-1"></div>
+    </div>
+  </div>
 </body>
 </html>

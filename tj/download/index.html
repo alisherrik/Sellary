@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9fb">
-  <meta name="description" content="Кассаи Sellary-ро барои компютери Windows ва телефони Android ройгон аз саҳифаи расмии GitHub боргирӣ кунед.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Кассаи Sellary-ро барои Windows ва Android ройгон боргирӣ кунед.">
   <meta property="og:title" content="Боргирии Sellary — Windows, Android ва Веб">
-  <meta property="og:description" content="Кассаи Sellary-ро барои компютери Windows ва телефони Android ройгон аз саҳифаи расмии GitHub боргирӣ кунед.">
+  <meta property="og:description" content="Кассаи Sellary-ро барои Windows ва Android ройгон боргирӣ кунед.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://alisherrik.github.io/Sellary/assets/social.png">
   <meta property="og:url" content="https://alisherrik.github.io/Sellary/tj/download/">
@@ -29,6 +29,7 @@
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6M4 11v10h16V11M9 21v-7h6v7M3 9c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0Z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5M12 13v9M7 5.8l9 5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-5m5 5V6m5 10v-8"/></symbol>
@@ -37,7 +38,6 @@
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L4 6a2 2 0 0 0-1 2v11a2 2 0 0 0 2 2h15V8H5M20 12h-6v5h6m-3-2.5h.01"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 16V4h12v12H3Zm12-9h4l3 5v4h-7M1 16h2m4 0h10"/><circle cx="6" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-10 4a5 5 0 0 1 6 0M12 20h.01"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></symbol>
   <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m22 3-4 18-6-5-4 4v-7L22 3ZM2 10l20-7L8 13l-6-3Z"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
@@ -52,7 +52,7 @@
 
   <header class="header">
     <div class="container nav-bar">
-      <a class="brand" href="../"><img src="../../assets/mark.svg" width="28" height="28" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="../"><img src="../../assets/mark.svg" width="26" height="26" alt="">sellary<span class="brand-dot">.</span></a>
 
       <nav class="nav-links" id="nav-links" aria-label="Main">
         <a href="../">Асосӣ</a>
@@ -62,13 +62,17 @@
       </nav>
 
       <div class="nav-right">
-        <div class="lang-switch" role="group" aria-label="Language"><a href="../../uz/download/" title="O‘zbek">UZ</a><a href="./" title="Тоҷикӣ" aria-current="true">TJ</a><a href="../../ru/download/" title="Русский">RU</a><a href="../../download/" title="English">EN</a></div>
-        <button type="button" class="theme-btn" id="theme-btn" aria-label="Ивази намуд">
+        <div class="lang-select-wrap">
+          <svg class="icon lang-globe" aria-hidden="true"><use href="#i-globe"/></svg>
+          <select id="lang-select" class="lang-select" aria-label="Интихоби забон"><option value="../../uz/download/">UZ · O‘zbek</option><option value="./" selected>TJ · Тоҷикӣ</option><option value="../../ru/download/">RU · Русский</option><option value="../../download/">EN · English</option></select>
+          <svg class="icon lang-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </div>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Намуд">
           <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
         <a class="nav-signin" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Даромадан</a>
-        <a class="btn btn-primary nav-cta" href="../#demo">14 рӯз ройгон</a>
+        <button type="button" class="btn btn-primary btn-sm nav-cta" data-open-demo>Гирифтани демо</button>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Меню">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
@@ -78,81 +82,92 @@
 
   <main id="main">
     <section class="container page-hero">
-      <h1>Боргирии барномаи Sellary.</h1>
-      <p>Фурӯд овардани касса ройгон аст — бо логини мағозаи худ медароед. Компютер, телефон ва браузер бо як база кор мекунанд.</p>
+      <h1>Боргирии барнома.</h1>
+      <p>Боргирии касса ройгон аст — бо логини мағоза медароед. Компютер, телефон ва браузер бо як база кор мекунанд.</p>
     </section>
 
-    <section class="container section-tight" data-release>
+    <section class="container" style="padding-bottom:36px" data-release>
       <div class="grid-3">
         <article class="card dl-card" id="download-windows">
           <div class="dl-head">
             <span class="icon-box"><svg class="icon"><use href="#i-monitor"/></svg></span>
-            <div><h3>Касса барои Windows</h3><div class="dl-sub">Компютер ва ноутбук · 64-бит (.exe)</div></div>
+            <div><h3>Кассаи Windows</h3><div class="dl-sub">Компютер ва ноутбук · 64-бит (.exe)</div></div>
           </div>
           <a class="btn btn-primary" data-asset="windows" href="https://github.com/alisherrik/Sellary/releases/latest" rel="noopener"><svg class="icon"><use href="#i-download"/></svg>Боргирӣ барои Windows</a>
           <div class="dl-meta" data-meta="windows">Версияи охирин дар GitHub</div>
-          <ol class="dl-steps"><li>Файли насбкунандаро (.exe) кушоед.</li><li>Бори аввал бо интернет дароед — рӯйхати молҳо худаш бор мешавад.</li><li>Баъд аз он касса бе интернет ҳам кор мекунад.</li></ol>
+          <ol class="dl-steps"><li>Файли насбкунандаро (.exe) кушоед.</li><li>Бори аввал бо интернет дароед — молҳо бор мешаванд.</li><li>Минбаъд бе интернет ҳам мефурӯшад.</li></ol>
           <div class="dl-req">Windows 10 ё навтар (64-бит).</div>
         </article>
 
         <article class="card dl-card" id="download-android">
           <div class="dl-head">
             <span class="icon-box"><svg class="icon"><use href="#i-phone"/></svg></span>
-            <div><h3>Касса барои Android</h3><div class="dl-sub">Файли APK барои телефон · бе Google Play</div></div>
+            <div><h3>Кассаи Android</h3><div class="dl-sub">Файли APK · бе Google Play</div></div>
           </div>
           <a class="btn btn-primary" data-asset="android" href="https://github.com/alisherrik/Sellary/releases/latest" rel="noopener"><svg class="icon"><use href="#i-download"/></svg>Боргирии APK</a>
           <div class="dl-meta" data-meta="android">Версияи охирин дар GitHub</div>
-          <ol class="dl-steps"><li>Ин саҳифаро дар телефон кушода, APK-ро боргирӣ кунед.</li><li>Файлро кушоед ва як бор ба насб аз ин манбаъ иҷозат диҳед.</li><li>Бо интернет ворид шавед — минбаъд бе интернет кор мекунад.</li></ol>
-          <div class="dl-req">Android 7.0 ё навтар (телефони arm64).</div>
+          <ol class="dl-steps"><li>Дар телефон APK-ро боргирӣ кунед.</li><li>Файлро кушода, як бор ба насб иҷозат диҳед.</li><li>Ворид шавед — минбаъд бе интернет кор мекунад.</li></ol>
+          <div class="dl-req">Android 7.0+ (смартфони arm64).</div>
         </article>
 
         <article class="card dl-card" id="download-web">
           <div class="dl-head">
             <span class="icon-box"><svg class="icon"><use href="#i-globe"/></svg></span>
-            <div><h3>Версияи Веб (Браузер)</h3><div class="dl-sub">Барои соҳиби мағоза ва мудир</div></div>
+            <div><h3>Веб-кабинет</h3><div class="dl-sub">Барои соҳиби мағоза ва мудир</div></div>
           </div>
-          <a class="btn btn-secondary" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener"><svg class="icon"><use href="#i-globe"/></svg>Кушодани веб-версия</a>
+          <a class="btn btn-secondary" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener"><svg class="icon"><use href="#i-globe"/></svg>Кушодан дар браузер</a>
           <div class="dl-meta">Насб кардан лозим нест</div>
-          <ol class="dl-steps"><li>Дар дилхоҳ браузери компютер ё телефон кушоед.</li><li>Бо номи корбар ва рамз ворид шавед.</li><li>Анбор, харид, кормандон ва ҳисоботи фоидаро идора кунед.</li></ol>
-          <div class="dl-req">Барои кор пайвастшавӣ ба интернет лозим аст.</div>
+          <ol class="dl-steps"><li>Дар дилхоҳ браузер кушоед.</li><li>Бо логин ва рамз ворид шавед.</li><li>Анбор, харид ва фоидаро идора кунед.</li></ol>
+          <div class="dl-req">Пайвастшавӣ ба интернет лозим аст.</div>
         </article>
       </div>
 
-      <p style="margin-top:20px"><a class="link-arrow" href="https://github.com/alisherrik/Sellary/releases" rel="noopener">Ҳамаи версияҳо ва тағйирот дар GitHub <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+      <p style="margin-top:16px"><a class="link-arrow" href="https://github.com/alisherrik/Sellary/releases" rel="noopener">Ҳамаи версияҳо дар GitHub <svg class="icon"><use href="#i-arrow"/></svg></a></p>
     </section>
 
-    <section class="section container">
-      <article class="card showcase-row">
-        <div>
-          <h2>Намуди воқеии касса дар компютер</h2>
-          <p style="margin-top:12px">Экрани тоза ва фаҳмо барои кассир: пахши F2 рост ба ҷустуҷӯи штрих-код мебарад, боқимондаи ҳар мол намоён аст ва дар тарафи рост чеки тайёр истодааст.</p>
-        </div>
-        <img class="shot-img" src="../../assets/shot-windows-cashier.webp" width="1366" height="768" loading="lazy" decoding="async" alt="Экрани кассаи Sellary барои Windows">
-      </article>
+    <section class="section section-alt">
+      <div class="container">
+        <article class="card showcase-row">
+          <div>
+            <h2>Намуди касса дар компютер</h2>
+            <p style="margin-top:8px">Экрани тоза бе тугмаҳои зиёдатӣ: F2 ба ҷустуҷӯи штрих-код мебарад, боқимондаи ҳар мол намоён аст ва дар рост чеки тайёр.</p>
+          </div>
+          <img class="shot-img" src="../../assets/shot-windows-cashier.webp" width="1366" height="768" loading="lazy" decoding="async" alt="Кассаи Sellary дар Windows">
+        </article>
 
-      <article class="card showcase-row">
-        <div>
-          <h2>Ҳамон касса дар кисаи шумо</h2>
-          <p style="margin-top:12px">Барои дӯкони хурд, нуқтаи бозор ё кассаи дуюм дар вақти серодам қулай аст. Камераи телефон штрих-кодро мехонад ва пардохти омехтаро дар чанд сония қабул мекунад.</p>
-        </div>
-        <div class="phone-pair">
-          <img src="../../assets/shot-android-catalog.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Рӯйхати молҳо дар кассаи Android">
-          <img src="../../assets/shot-android-payment.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Пардохти омехта дар кассаи Android">
-        </div>
-      </article>
+        <article class="card showcase-row">
+          <div>
+            <h2>Касса дар телефони шумо</h2>
+            <p style="margin-top:8px">Барои нуқтаи хурд ё кассаи дуюм қулай аст. Камера штрих-кодро мехонад ва пардохти омехтаро зуд қабул мекунад.</p>
+          </div>
+          <div class="phone-pair">
+            <img src="../../assets/shot-android-catalog.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Каталоги кассаи Android">
+            <img src="../../assets/shot-android-payment.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Пардохт дар кассаи Android">
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="section container">
       <div class="section-head">
-        <h2>Саволҳо оид ба таҷҳизот ва насб</h2>
+        <h2>Саволҳо оид ба таҷҳизот</h2>
       </div>
-      <div class="faq-grid"><details><summary>Принтери чек ва сканерро чӣ гуна пайваст мекунанд?</summary><p>Ҳар принтер ва сканере, ки компютери Windows ё телефони Android-и шумо мешиносад, кор мекунад. Дар телефон бе сканер ҳам бо камера фурӯхтан мумкин аст.</p></details><details><summary>Оё ҳангоми навсозӣ савдо қатъ мешавад?</summary><p>Не. Барнома дар бораи баромадани версияи нав оромона хабар медиҳад, аммо дар байни фурӯш худкор насб намекунад — байни сменаҳо нав мекунед.</p></details><details><summary>Маълумоти мағоза чӣ гуна ҳифз мешавад?</summary><p>Ҳар мағоза дар фазои ҷудогона кор мекунад. Ба кассир танҳо кассаро кушода, нархҳои харид ва фоидаро танҳо барои худ нигоҳ дошта метавонед.</p></details></div>
+      <div class="faq-grid"><details><summary>Принтер ва сканер чӣ гуна пайваст мешаванд?</summary><p>Ҳар принтер ва сканери муқаррарӣ, ки Windows ё Android мешиносад, кор мекунад. Дар телефон камера штрих-кодро мехонад.</p></details><details><summary>Навсозӣ савдоро бознамедорад?</summary><p>Не, версияи нав дар миёни фурӯш насб намешавад — байни сменаҳо нав мекунед.</p></details><details><summary>Маълумот ҳифз шудааст?</summary><p>Базаи ҳар ширкат ҷудо аст. Ба кассир танҳо фурӯшро кушода, нархи харид ва фоидаро пинҳон кардан мумкин аст.</p></details></div>
+    </section>
+    <section class="section container" id="demo">
+      <div class="cta-banner">
+        <div>
+          <h2>Sellary-ро дар мағозаи худ 14 рӯз ройгон санҷед</h2>
+          <p>Барномаро танзим мекунем, кассаро зинда нишон медиҳем ва ба кормандонатон мефаҳмонем.</p>
+        </div>
+        <button type="button" class="btn btn-white" data-open-demo>Гирифтани демо <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
     </section>
   </main>
 
   <footer class="footer-wrap">
     <div class="container footer">
-      <a class="brand" href="../"><img src="../../assets/mark.svg" width="24" height="24" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="../"><img src="../../assets/mark.svg" width="23" height="23" alt="">sellary<span class="brand-dot">.</span></a>
       <nav class="footer-links" aria-label="Footer">
         <a href="../">Асосӣ</a>
         <a href="../pricing/">Нархҳо</a>
@@ -166,5 +181,41 @@
       </div>
     </div>
   </footer>
+
+  <!-- Billz-Style Demo Request Modal -->
+  <div class="modal-backdrop" id="demo-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Пӯшидан">✕</button>
+      <div class="modal-head">
+        <span class="badge-pill" style="margin-bottom:4px"><span class="badge-dot"></span>14 рӯз тарофаи Business ройгон</span>
+        <h2 id="demo-modal-title">Демо ва машварати ройгон</h2>
+        <p>Ном ва телефонатонро гузоред — барномаро дар мисоли мағозаи шумо нишон медиҳем ва тарофаи мувофиқро интихоб мекунем.</p>
+      </div>
+      <div class="selected-plan-chip" id="selected-plan-chip" hidden></div>
+      <form class="demo-form" id="demo-form" novalidate>
+        <div class="field">
+          <label for="demo-name">Номи шумо</label>
+          <input id="demo-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          <span class="field-error" id="demo-name-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-phone">Рақами телефон</label>
+          <input id="demo-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="+992">
+          <span class="field-error" id="demo-phone-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-shop">Намуди мағоза</label>
+          <select id="demo-shop" name="shop"><option>Мағозаи назди хона ё хӯрокворӣ</option><option>Минимаркет бо якчанд касса</option><option>Савдои яклухт ё анбор</option><option>Фастфуд ё қаҳвахона</option><option>Фурӯши онлайн</option><option>Дигар</option></select>
+        </div>
+        <div class="field">
+          <label for="demo-note">Эзоҳи иловагӣ <span class="optional">(ихтиёрӣ)</span></label>
+          <textarea id="demo-note" name="note" rows="2" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Гирифтани демо <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <div class="modal-trust"><svg class="icon"><use href="#i-shield"/></svg><span>14 рӯз санҷиши ройгон · бе пайваст кардани корт</span></div>
+      </form>
+      <div class="demo-result" id="demo-result" hidden tabindex="-1"></div>
+    </div>
+  </div>
 </body>
 </html>

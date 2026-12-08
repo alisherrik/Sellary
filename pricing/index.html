@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9fb">
-  <meta name="description" content="Simple transparent pricing in Tajik somoni: start smaller with a monthly fee, or buy once with no monthly payments.">
-  <meta property="og:title" content="Sellary Pricing — monthly license or one-time purchase">
-  <meta property="og:description" content="Simple transparent pricing in Tajik somoni: start smaller with a monthly fee, or buy once with no monthly payments.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Compare Start, Business and Pro plans: start smaller with a monthly license or buy once with no monthly fees.">
+  <meta property="og:title" content="Sellary Pricing & Plan Comparison">
+  <meta property="og:description" content="Compare Start, Business and Pro plans: start smaller with a monthly license or buy once with no monthly fees.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://alisherrik.github.io/Sellary/assets/social.png">
   <meta property="og:url" content="https://alisherrik.github.io/Sellary/pricing/">
@@ -22,13 +22,14 @@
   <script>try{if(localStorage.getItem('sellary-ui-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
   <link rel="stylesheet" href="../styles.css">
   <script src="../script.js" defer></script>
-  <title>Sellary Pricing — monthly license or one-time purchase</title>
+  <title>Sellary Pricing & Plan Comparison</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6M4 11v10h16V11M9 21v-7h6v7M3 9c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0Z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5M12 13v9M7 5.8l9 5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-5m5 5V6m5 10v-8"/></symbol>
@@ -37,7 +38,6 @@
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L4 6a2 2 0 0 0-1 2v11a2 2 0 0 0 2 2h15V8H5M20 12h-6v5h6m-3-2.5h.01"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 16V4h12v12H3Zm12-9h4l3 5v4h-7M1 16h2m4 0h10"/><circle cx="6" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-10 4a5 5 0 0 1 6 0M12 20h.01"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></symbol>
   <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m22 3-4 18-6-5-4 4v-7L22 3ZM2 10l20-7L8 13l-6-3Z"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
@@ -52,7 +52,7 @@
 
   <header class="header">
     <div class="container nav-bar">
-      <a class="brand" href="../"><img src="../assets/mark.svg" width="28" height="28" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="../"><img src="../assets/mark.svg" width="26" height="26" alt="">sellary<span class="brand-dot">.</span></a>
 
       <nav class="nav-links" id="nav-links" aria-label="Main">
         <a href="../">Overview</a>
@@ -62,13 +62,17 @@
       </nav>
 
       <div class="nav-right">
-        <div class="lang-switch" role="group" aria-label="Language"><a href="../uz/pricing/" title="O‘zbek">UZ</a><a href="../tj/pricing/" title="Тоҷикӣ">TJ</a><a href="../ru/pricing/" title="Русский">RU</a><a href="./" title="English" aria-current="true">EN</a></div>
-        <button type="button" class="theme-btn" id="theme-btn" aria-label="Toggle theme">
+        <div class="lang-select-wrap">
+          <svg class="icon lang-globe" aria-hidden="true"><use href="#i-globe"/></svg>
+          <select id="lang-select" class="lang-select" aria-label="Language"><option value="../uz/pricing/">UZ · O‘zbek</option><option value="../tj/pricing/">TJ · Тоҷикӣ</option><option value="../ru/pricing/">RU · Русский</option><option value="./" selected>EN · English</option></select>
+          <svg class="icon lang-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </div>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Theme">
           <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
         <a class="nav-signin" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Sign in</a>
-        <a class="btn btn-primary nav-cta" href="../#demo">14 days free</a>
+        <button type="button" class="btn btn-primary btn-sm nav-cta" data-open-demo>Get a demo</button>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
@@ -78,16 +82,16 @@
 
   <main id="main">
     <section class="container page-hero">
-      <span class="trial-pill"><span class="trial-dot"></span>14 days free</span>
-      <h1>Simple, honest pricing.</h1>
-      <p>Pick the plan for your shop and choose how you prefer to pay: a smaller upfront license with a monthly fee, or a one-time purchase.</p>
+      <span class="badge-pill"><span class="badge-dot"></span>14 days of Business free</span>
+      <h1>Plans & pricing.</h1>
+      <p>Pick the plan that fits your shop and choose how to pay: smaller upfront license + monthly fee, or one-time purchase.</p>
     </section>
 
-    <section class="container section-tight">
+    <section class="container" style="padding-bottom:44px">
       <div class="card pricing-bar">
-        <div class="seg-group" role="group"><button type="button" class="seg-btn active" data-pay-mode="all">Show both</button><button type="button" class="seg-btn" data-pay-mode="monthly">Monthly license</button><button type="button" class="seg-btn" data-pay-mode="once">One-time purchase</button></div>
+        <div class="seg-group" role="group"><button type="button" class="seg-btn active" data-pay-mode="all">Show both</button><button type="button" class="seg-btn" data-pay-mode="monthly">Monthly</button><button type="button" class="seg-btn" data-pay-mode="once">Buy once</button></div>
         <div class="reg-stepper">
-          <span class="reg-stepper-label">Registers in your shop:</span>
+          <span class="reg-stepper-label">Registers:</span>
           <div class="stepper-ctrl">
             <button type="button" class="stepper-btn" id="reg-minus" aria-label="−">−</button>
             <span class="stepper-val" id="reg-val">1</span>
@@ -109,15 +113,15 @@
           <div class="price-box" data-price-kind="monthly">
             <div class="price-kind"><span>License + monthly</span><span class="price-extra" data-extra="start"></span></div>
             <div class="price-main"><strong>1 500</strong> TJS</div>
-            <div class="price-sub">+ <strong data-mo="start">100</strong> TJS / month</div>
+            <div class="price-sub">+ <strong data-mo="start">100</strong> TJS / mo</div>
           </div>
           <div class="price-box" data-price-kind="once">
             <div class="price-kind"><span>One-time purchase</span><span class="price-extra" data-extra="start"></span></div>
             <div class="price-main"><strong data-once="start">5 000</strong> TJS</div>
             <div class="price-sub">no monthly fee</div>
           </div>
-          <ul class="simple-list"><li>Register and cash shifts</li><li>Sales history and returns</li><li>Customers and debt book</li><li>Products, stock counts, write-offs</li><li>Money: cash till and bank/cards</li></ul>
-          <a class="btn btn-secondary" href="../?plan=start#demo" data-plan-link="start" data-base-href="../">Choose this plan <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <ul class="simple-list"><li>Register and cash shifts</li><li>Sales history and returns</li><li>Customers and debt ledger</li><li>Products, stock counts, write-offs</li><li>Cash drawer and bank/card accounts</li></ul>
+          <button type="button" class="btn btn-secondary" data-open-demo data-plan="Start">Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
         </article>
         <article class="card plan-card plan-popular">
           <span class="popular-tag">Most popular</span>
@@ -130,20 +134,20 @@
           <div class="price-box" data-price-kind="monthly">
             <div class="price-kind"><span>License + monthly</span><span class="price-extra" data-extra="business"></span></div>
             <div class="price-main"><strong>3 000</strong> TJS</div>
-            <div class="price-sub">+ <strong data-mo="business">200</strong> TJS / month</div>
+            <div class="price-sub">+ <strong data-mo="business">200</strong> TJS / mo</div>
           </div>
           <div class="price-box" data-price-kind="once">
             <div class="price-kind"><span>One-time purchase</span><span class="price-extra" data-extra="business"></span></div>
             <div class="price-main"><strong data-once="business">10 000</strong> TJS</div>
             <div class="price-sub">no monthly fee</div>
           </div>
-          <ul class="simple-list"><li>Everything in Start</li><li>Suppliers and purchase orders</li><li>Receive goods at real purchase cost</li><li>Reports, clean profit and dashboard</li></ul>
-          <a class="btn btn-primary" href="../?plan=business#demo" data-plan-link="business" data-base-href="../">Choose this plan <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <ul class="simple-list"><li>Everything in Start</li><li>Suppliers and purchase orders</li><li>Receive goods at real purchase cost</li><li>Clean profit reports & dashboard</li></ul>
+          <button type="button" class="btn btn-primary" data-open-demo data-plan="Business">Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
         </article>
         <article class="card plan-card">
           
           <h3>Pro</h3>
-          <p class="plan-desc">Multi-register shops, wholesale & online</p>
+          <p class="plan-desc">Multi-register retail, wholesale & online</p>
           <div class="plan-caps">
             <span>Registers: <strong>5</strong></span>
             <span>Staff: <strong>∞</strong></span>
@@ -151,7 +155,7 @@
           <div class="price-box" data-price-kind="monthly">
             <div class="price-kind"><span>License + monthly</span><span class="price-extra" data-extra="pro"></span></div>
             <div class="price-main"><strong>6 000</strong> TJS</div>
-            <div class="price-sub">+ <strong data-mo="pro">400</strong> TJS / month</div>
+            <div class="price-sub">+ <strong data-mo="pro">400</strong> TJS / mo</div>
           </div>
           <div class="price-box" data-price-kind="once">
             <div class="price-kind"><span>One-time purchase</span><span class="price-extra" data-extra="pro"></span></div>
@@ -159,29 +163,68 @@
             <div class="price-sub">no monthly fee</div>
           </div>
           <ul class="simple-list"><li>Everything in Business</li><li>Telegram online store & orders</li><li>AI assistant connector (MCP)</li><li>Unlimited staff accounts</li></ul>
-          <a class="btn btn-secondary" href="../?plan=pro#demo" data-plan-link="pro" data-base-href="../">Choose this plan <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <button type="button" class="btn btn-secondary" data-open-demo data-plan="Pro">Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
         </article>
+      </div>
+
+      <!-- Full Feature-by-Feature Tariff Comparison Matrix -->
+      <div class="matrix-section" id="compare">
+        <div class="matrix-head">
+          <h2>Compare plans in detail</h2>
+        </div>
+        <div class="card matrix-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Features</th>
+                <th>Start</th>
+                <th class="col-hot">Business</th>
+                <th>Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="matrix-group-row"><td colspan="4">Core limits</td></tr><tr><td>Included registers</td><td><span class="m-val">1</span></td><td class="col-hot"><span class="m-val">3</span></td><td><span class="m-val">5</span></td></tr><tr><td>Staff accounts</td><td><span class="m-val">3</span></td><td class="col-hot"><span class="m-val">10</span></td><td><span class="m-val">Unlimited</span></td></tr><tr><td>Extra register add-on</td><td><span class="m-val">+75 TJS/mo</span></td><td class="col-hot"><span class="m-val">+75 TJS/mo</span></td><td><span class="m-val">+75 TJS/mo</span></td></tr><tr class="matrix-group-row"><td colspan="4">Point of sale</td></tr><tr><td>Windows & Android cashier (works offline)</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Cash, card & split payments on one receipt</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Customer directory & debt tracking (nasiya)</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Cash shifts, receipt history & returns</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr class="matrix-group-row"><td colspan="4">Stock & purchasing</td></tr><tr><td>Product catalog, barcodes & stock counts</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Spoilage & write-off documents</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Suppliers & purchase orders</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Receive goods at real purchase cost (COGS)</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr class="matrix-group-row"><td colspan="4">Finance, reports & online</td></tr><tr><td>Cash drawer, bank/card balances & transfers</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Clean profit reports, analytics & dashboard</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Telegram storefront & online order management</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-no">—</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>AI assistant connector (MCP)</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-no">—</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr>
+              <tr>
+                <td></td>
+                <td><button type="button" class="btn btn-secondary btn-sm" data-open-demo data-plan="Start">Get a demo</button></td>
+                <td class="col-hot"><button type="button" class="btn btn-primary btn-sm" data-open-demo data-plan="Business">Get a demo</button></td>
+                <td><button type="button" class="btn btn-secondary btn-sm" data-open-demo data-plan="Pro">Get a demo</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card compare-wrap">
         <table class="compare-table">
-          <thead><tr><th>Compared</th><th>License + monthly</th><th>One-time purchase</th></tr></thead>
-          <tbody><tr><th scope="row">Up front</th><td>from <strong>1 500</strong> TJS</td><td>from <strong>5 000</strong> TJS</td></tr><tr><th scope="row">Every month</th><td>from <strong>100</strong> TJS</td><td>no monthly fee</td></tr><tr><th scope="row">Updates & support</th><td>always included</td><td>6 months included, then from 1 000 TJS/yr or pay as you go</td></tr><tr><th scope="row">Best if</th><td>you prefer paying less at the start</td><td>you prefer no monthly payments</td></tr></tbody>
+          <thead><tr><th>Terms</th><th>License + monthly</th><th>One-time purchase</th></tr></thead>
+          <tbody><tr><th scope="row">Up front</th><td>from <strong>1 500</strong> TJS</td><td>from <strong>5 000</strong> TJS</td></tr><tr><th scope="row">Every month</th><td>from <strong>100</strong> TJS</td><td>no monthly fee</td></tr><tr><th scope="row">Updates & support</th><td>always included</td><td>6 months included, then from 1 000 TJS/yr or pay as you go</td></tr><tr><th scope="row">Best if</th><td>you want a lower starting cost</td><td>you prefer zero monthly payments</td></tr></tbody>
         </table>
       </div>
     </section>
 
-    <section class="section container">
-      <div class="section-head">
-        <h2>Pricing questions</h2>
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq-grid"><details><summary>Can I try Sellary free first?</summary><p>Yes. Every Business plan feature is free for 14 days so you can test it in daily work before paying.</p></details><details><summary>Do I need special POS hardware?</summary><p>No. Any Windows PC/laptop or Android phone works as a register. On phones, the camera scans barcodes.</p></details><details><summary>Can I add registers or upgrade my plan later?</summary><p>Yes, you can add extra registers or switch plans anytime as your shop grows.</p></details><details><summary>What happens after 6 months on a one-time purchase?</summary><p>Your software keeps working without limits. You can pick an optional yearly support pack (from 1 000 TJS) or pay per request (100 / 250 TJS). Bugs are fixed free forever.</p></details></div>
       </div>
-      <div class="faq-grid"><details><summary>Can I try Sellary before paying?</summary><p>Yes. You get all Business plan features free for 14 days so you can test it on real daily work first.</p></details><details><summary>Do I need expensive POS hardware?</summary><p>No. Any Windows computer/laptop or Android phone works as your till. On a phone, the built-in camera scans barcodes.</p></details><details><summary>Can I add another register or upgrade later?</summary><p>Yes, anytime. Extra registers are 75 TJS/month or 1 000 TJS once, and you can upgrade plans whenever your shop grows.</p></details><details><summary>What happens after 6 months on a one-time purchase?</summary><p>Your app keeps working without limits. After 6 months you can pick an optional yearly support pack (from 1 000 TJS) or pay only when you ask for help (100 TJS remote, 250 TJS on-site). App bugs are fixed free forever.</p></details></div>
+    </section>
+    <section class="section container" id="demo">
+      <div class="cta-banner">
+        <div>
+          <h2>Try Sellary in your shop free for 14 days</h2>
+          <p>We set up your workspace, walk you through the till live and help onboard your sellers.</p>
+        </div>
+        <button type="button" class="btn btn-white" data-open-demo>Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
     </section>
   </main>
 
   <footer class="footer-wrap">
     <div class="container footer">
-      <a class="brand" href="../"><img src="../assets/mark.svg" width="24" height="24" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="../"><img src="../assets/mark.svg" width="23" height="23" alt="">sellary<span class="brand-dot">.</span></a>
       <nav class="footer-links" aria-label="Footer">
         <a href="../">Overview</a>
         <a href="./">Pricing</a>
@@ -195,5 +238,41 @@
       </div>
     </div>
   </footer>
+
+  <!-- Billz-Style Demo Request Modal -->
+  <div class="modal-backdrop" id="demo-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      <div class="modal-head">
+        <span class="badge-pill" style="margin-bottom:4px"><span class="badge-dot"></span>14 days of Business free</span>
+        <h2 id="demo-modal-title">Get a free live demo</h2>
+        <p>Leave your name and phone — we will show Sellary on a real shop setup and help pick the right plan.</p>
+      </div>
+      <div class="selected-plan-chip" id="selected-plan-chip" hidden></div>
+      <form class="demo-form" id="demo-form" novalidate>
+        <div class="field">
+          <label for="demo-name">Your name</label>
+          <input id="demo-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          <span class="field-error" id="demo-name-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-phone">Phone number</label>
+          <input id="demo-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="+992">
+          <span class="field-error" id="demo-phone-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-shop">Type of shop</label>
+          <select id="demo-shop" name="shop"><option>Neighborhood or grocery shop</option><option>Mini-market with several tills</option><option>Wholesale or stockroom</option><option>Fast food or café</option><option>Online sales</option><option>Other</option></select>
+        </div>
+        <div class="field">
+          <label for="demo-note">Comment <span class="optional">(optional)</span></label>
+          <textarea id="demo-note" name="note" rows="2" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <div class="modal-trust"><svg class="icon"><use href="#i-shield"/></svg><span>14-day free trial · no bank card required</span></div>
+      </form>
+      <div class="demo-result" id="demo-result" hidden tabindex="-1"></div>
+    </div>
+  </div>
 </body>
 </html>

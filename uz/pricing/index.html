@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9fb">
-  <meta name="description" content="Do‘koningizga mos tarifni tanlang: kamroq boshlang‘ich to‘lov bilan oylik reja yoki oylik to‘lovsiz bir martalik xarid.">
-  <meta property="og:title" content="Sellary narxlari — oylik yoki bir martalik to‘lov">
-  <meta property="og:description" content="Do‘koningizga mos tarifni tanlang: kamroq boshlang‘ich to‘lov bilan oylik reja yoki oylik to‘lovsiz bir martalik xarid.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Start, Business va Pro tariflarini solishtiring: oylik abonent to‘lovi yoki bir martalik xarid.">
+  <meta property="og:title" content="Sellary narxlari va tariflarni solishtirish">
+  <meta property="og:description" content="Start, Business va Pro tariflarini solishtiring: oylik abonent to‘lovi yoki bir martalik xarid.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://alisherrik.github.io/Sellary/assets/social.png">
   <meta property="og:url" content="https://alisherrik.github.io/Sellary/uz/pricing/">
@@ -22,13 +22,14 @@
   <script>try{if(localStorage.getItem('sellary-ui-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
   <link rel="stylesheet" href="../../styles.css">
   <script src="../../script.js" defer></script>
-  <title>Sellary narxlari — oylik yoki bir martalik to‘lov</title>
+  <title>Sellary narxlari va tariflarni solishtirish</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Asosiy qismga o‘tish</a>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6M4 11v10h16V11M9 21v-7h6v7M3 9c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0Z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5M12 13v9M7 5.8l9 5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-5m5 5V6m5 10v-8"/></symbol>
@@ -37,7 +38,6 @@
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L4 6a2 2 0 0 0-1 2v11a2 2 0 0 0 2 2h15V8H5M20 12h-6v5h6m-3-2.5h.01"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 16V4h12v12H3Zm12-9h4l3 5v4h-7M1 16h2m4 0h10"/><circle cx="6" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-10 4a5 5 0 0 1 6 0M12 20h.01"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></symbol>
   <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m22 3-4 18-6-5-4 4v-7L22 3ZM2 10l20-7L8 13l-6-3Z"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
@@ -52,7 +52,7 @@
 
   <header class="header">
     <div class="container nav-bar">
-      <a class="brand" href="../"><img src="../../assets/mark.svg" width="28" height="28" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="../"><img src="../../assets/mark.svg" width="26" height="26" alt="">sellary<span class="brand-dot">.</span></a>
 
       <nav class="nav-links" id="nav-links" aria-label="Main">
         <a href="../">Asosiy</a>
@@ -62,13 +62,17 @@
       </nav>
 
       <div class="nav-right">
-        <div class="lang-switch" role="group" aria-label="Language"><a href="./" title="O‘zbek" aria-current="true">UZ</a><a href="../../tj/pricing/" title="Тоҷикӣ">TJ</a><a href="../../ru/pricing/" title="Русский">RU</a><a href="../../pricing/" title="English">EN</a></div>
-        <button type="button" class="theme-btn" id="theme-btn" aria-label="Mavzuni o‘zgartirish">
+        <div class="lang-select-wrap">
+          <svg class="icon lang-globe" aria-hidden="true"><use href="#i-globe"/></svg>
+          <select id="lang-select" class="lang-select" aria-label="Tilni tanlash"><option value="./" selected>UZ · O‘zbek</option><option value="../../tj/pricing/">TJ · Тоҷикӣ</option><option value="../../ru/pricing/">RU · Русский</option><option value="../../pricing/">EN · English</option></select>
+          <svg class="icon lang-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </div>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Mavzu">
           <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
         <a class="nav-signin" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Kirish</a>
-        <a class="btn btn-primary nav-cta" href="../#demo">14 kun bepul</a>
+        <button type="button" class="btn btn-primary btn-sm nav-cta" data-open-demo>Demo olish</button>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menyu">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
@@ -78,22 +82,22 @@
 
   <main id="main">
     <section class="container page-hero">
-      <span class="trial-pill"><span class="trial-dot"></span>14 kun bepul</span>
-      <h1>Oddiy va ochiq narxlar.</h1>
-      <p>O‘zingizga qulay usulni tanlang: boshida kamroq to‘lab oylik abonent to‘lovi bilan ishlash yoki dasturni bir marta butunlay sotib olish.</p>
+      <span class="badge-pill"><span class="badge-dot"></span>14 kun Business tarifi bepul</span>
+      <h1>Tariflar va narxlar.</h1>
+      <p>Do‘koningizga mos tarifni va qulay to‘lov usulini tanlang: boshida kamroq to‘lab oylik ishlash yoki bir marta sotib olish.</p>
     </section>
 
-    <section class="container section-tight">
+    <section class="container" style="padding-bottom:44px">
       <div class="card pricing-bar">
-        <div class="seg-group" role="group"><button type="button" class="seg-btn active" data-pay-mode="all">Ikkala usul</button><button type="button" class="seg-btn" data-pay-mode="monthly">Oylik to‘lov bilan</button><button type="button" class="seg-btn" data-pay-mode="once">Bir marta sotib olish</button></div>
+        <div class="seg-group" role="group"><button type="button" class="seg-btn active" data-pay-mode="all">Ikkalasi</button><button type="button" class="seg-btn" data-pay-mode="monthly">Oylik to‘lov</button><button type="button" class="seg-btn" data-pay-mode="once">Bir martalik</button></div>
         <div class="reg-stepper">
-          <span class="reg-stepper-label">Do‘kondagi kassalar soni:</span>
+          <span class="reg-stepper-label">Kassalar soni:</span>
           <div class="stepper-ctrl">
             <button type="button" class="stepper-btn" id="reg-minus" aria-label="−">−</button>
             <span class="stepper-val" id="reg-val">1</span>
             <button type="button" class="stepper-btn" id="reg-plus" aria-label="+">+</button>
           </div>
-          <span class="reg-note">Qo‘shimcha kassa: +75 TJS/oy yoki bir marta +1 000 TJS</span>
+          <span class="reg-note">Qo‘shimcha kassa: +75 TJS/oy yoki +1 000 TJS bir marta</span>
         </div>
       </div>
 
@@ -109,20 +113,20 @@
           <div class="price-box" data-price-kind="monthly">
             <div class="price-kind"><span>Litsenziya + oylik</span><span class="price-extra" data-extra="start"></span></div>
             <div class="price-main"><strong>1 500</strong> TJS</div>
-            <div class="price-sub">+ <strong data-mo="start">100</strong> TJS / oyiga</div>
+            <div class="price-sub">+ <strong data-mo="start">100</strong> TJS / oy</div>
           </div>
           <div class="price-box" data-price-kind="once">
             <div class="price-kind"><span>Bir marta sotib olish</span><span class="price-extra" data-extra="start"></span></div>
             <div class="price-main"><strong data-once="start">5 000</strong> TJS</div>
-            <div class="price-sub">oylik to‘lov yo‘q</div>
+            <div class="price-sub">oylik to‘lovsiz</div>
           </div>
-          <ul class="simple-list"><li>Kassa va smena hisobi</li><li>Sotuvlar tarixi va qaytarishlar</li><li>Mijozlar va nasiya (qarz) daftari</li><li>Tovarlar, reviziya va hisobdan chiqarish</li><li>Pul hisobi: naqd kassa va karta/bank</li></ul>
-          <a class="btn btn-secondary" href="../?plan=start#demo" data-plan-link="start" data-base-href="../">Shu tarifni tanlash <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <ul class="simple-list"><li>Kassa va smena hisobi</li><li>Sotuvlar tarixi va qaytarish</li><li>Mijozlar va nasiya daftari</li><li>Tovarlar, reviziya, hisobdan chiqarish</li><li>Naqd kassa va karta/bank hisobi</li></ul>
+          <button type="button" class="btn btn-secondary" data-open-demo data-plan="Start">Demo olish <svg class="icon"><use href="#i-arrow"/></svg></button>
         </article>
         <article class="card plan-card plan-popular">
-          <span class="popular-tag">Eng ko‘p tanlanadi</span>
+          <span class="popular-tag">Tavsiya etiladi</span>
           <h3>Business</h3>
-          <p class="plan-desc">Do‘kon, minimarket, kafe va ombor uchun</p>
+          <p class="plan-desc">Do‘kon, minimarket, kafe va ombor</p>
           <div class="plan-caps">
             <span>Kassa: <strong>3</strong></span>
             <span>Xodim: <strong>10</strong></span>
@@ -130,20 +134,20 @@
           <div class="price-box" data-price-kind="monthly">
             <div class="price-kind"><span>Litsenziya + oylik</span><span class="price-extra" data-extra="business"></span></div>
             <div class="price-main"><strong>3 000</strong> TJS</div>
-            <div class="price-sub">+ <strong data-mo="business">200</strong> TJS / oyiga</div>
+            <div class="price-sub">+ <strong data-mo="business">200</strong> TJS / oy</div>
           </div>
           <div class="price-box" data-price-kind="once">
             <div class="price-kind"><span>Bir marta sotib olish</span><span class="price-extra" data-extra="business"></span></div>
             <div class="price-main"><strong data-once="business">10 000</strong> TJS</div>
-            <div class="price-sub">oylik to‘lov yo‘q</div>
+            <div class="price-sub">oylik to‘lovsiz</div>
           </div>
-          <ul class="simple-list"><li>«Start»dagi barcha imkoniyatlar</li><li>Ta’minotchilar va xarid buyurtmalari</li><li>Yukni haqiqiy kelish narxida kirim qilish</li><li>Batafsil hisobotlar, sof foyda va dashbord</li></ul>
-          <a class="btn btn-primary" href="../?plan=business#demo" data-plan-link="business" data-base-href="../">Shu tarifni tanlash <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <ul class="simple-list"><li>«Start»dagi barcha imkoniyatlar</li><li>Ta’minotchilar va xarid buyurtmalari</li><li>Yukni kelish narxida kirim qilish</li><li>Sof foyda hisoboti va dashbord</li></ul>
+          <button type="button" class="btn btn-primary" data-open-demo data-plan="Business">Demo olish <svg class="icon"><use href="#i-arrow"/></svg></button>
         </article>
         <article class="card plan-card">
           
           <h3>Pro</h3>
-          <p class="plan-desc">Tarmoq do‘konlar, ulgurji va onlayn savdo uchun</p>
+          <p class="plan-desc">Tarmoq do‘konlar, ulgurji va onlayn</p>
           <div class="plan-caps">
             <span>Kassa: <strong>5</strong></span>
             <span>Xodim: <strong>∞</strong></span>
@@ -151,37 +155,76 @@
           <div class="price-box" data-price-kind="monthly">
             <div class="price-kind"><span>Litsenziya + oylik</span><span class="price-extra" data-extra="pro"></span></div>
             <div class="price-main"><strong>6 000</strong> TJS</div>
-            <div class="price-sub">+ <strong data-mo="pro">400</strong> TJS / oyiga</div>
+            <div class="price-sub">+ <strong data-mo="pro">400</strong> TJS / oy</div>
           </div>
           <div class="price-box" data-price-kind="once">
             <div class="price-kind"><span>Bir marta sotib olish</span><span class="price-extra" data-extra="pro"></span></div>
             <div class="price-main"><strong data-once="pro">20 000</strong> TJS</div>
-            <div class="price-sub">oylik to‘lov yo‘q</div>
+            <div class="price-sub">oylik to‘lovsiz</div>
           </div>
           <ul class="simple-list"><li>«Business»dagi barcha imkoniyatlar</li><li>Telegram onlayn-do‘kon va buyurtmalar</li><li>AI yordamchi ulash (MCP)</li><li>Cheksiz xodimlar qo‘shish</li></ul>
-          <a class="btn btn-secondary" href="../?plan=pro#demo" data-plan-link="pro" data-base-href="../">Shu tarifni tanlash <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <button type="button" class="btn btn-secondary" data-open-demo data-plan="Pro">Demo olish <svg class="icon"><use href="#i-arrow"/></svg></button>
         </article>
+      </div>
+
+      <!-- Full Feature-by-Feature Tariff Comparison Matrix -->
+      <div class="matrix-section" id="compare">
+        <div class="matrix-head">
+          <h2>Tariflarni batafsil solishtirish</h2>
+        </div>
+        <div class="card matrix-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Imkoniyatlar</th>
+                <th>Start</th>
+                <th class="col-hot">Business</th>
+                <th>Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="matrix-group-row"><td colspan="4">Asosiy miqdorlar</td></tr><tr><td>Ichiga kirgan kassalar</td><td><span class="m-val">1</span></td><td class="col-hot"><span class="m-val">3</span></td><td><span class="m-val">5</span></td></tr><tr><td>Xodimlar (foydalanuvchilar)</td><td><span class="m-val">3</span></td><td class="col-hot"><span class="m-val">10</span></td><td><span class="m-val">Cheksiz</span></td></tr><tr><td>Qo‘shimcha kassa qo‘shish</td><td><span class="m-val">+75 TJS/oy</span></td><td class="col-hot"><span class="m-val">+75 TJS/oy</span></td><td><span class="m-val">+75 TJS/oy</span></td></tr><tr class="matrix-group-row"><td colspan="4">Kassa va sotuv</td></tr><tr><td>Windows va Android kassa (internetsiz ishlaydi)</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Naqd, karta va aralash to‘lov</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Mijozlar bazasi va nasiya (qarz) hisobi</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Kassa smenalari, cheklar tarixi va vozvrat</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr class="matrix-group-row"><td colspan="4">Ombor va xarid</td></tr><tr><td>Tovarlar katalogi, shtrix-kod va reviziya</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Yaroqsiz tovarni hisobdan chiqarish</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Ta’minotchilar va xarid buyurtmalari</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Tovarni kelish narxida kirim qilish (tan narx)</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr class="matrix-group-row"><td colspan="4">Moliya, hisobot va onlayn</td></tr><tr><td>Naqd pul, bank/karta va o‘tkazmalar hisobi</td><td><span class="m-yes" aria-label="✓">✓</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Sof foyda hisoboti, tahlil va dashbord</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-yes" aria-label="✓">✓</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>Telegram onlayn-do‘kon va buyurtmalar</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-no">—</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr><tr><td>AI yordamchi konnektori (MCP)</td><td><span class="m-no">—</span></td><td class="col-hot"><span class="m-no">—</span></td><td><span class="m-yes" aria-label="✓">✓</span></td></tr>
+              <tr>
+                <td></td>
+                <td><button type="button" class="btn btn-secondary btn-sm" data-open-demo data-plan="Start">Demo olish</button></td>
+                <td class="col-hot"><button type="button" class="btn btn-primary btn-sm" data-open-demo data-plan="Business">Demo olish</button></td>
+                <td><button type="button" class="btn btn-secondary btn-sm" data-open-demo data-plan="Pro">Demo olish</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card compare-wrap">
         <table class="compare-table">
           <thead><tr><th>Solishtirish</th><th>Litsenziya + oylik</th><th>Bir marta sotib olish</th></tr></thead>
-          <tbody><tr><th scope="row">Boshida to‘lanadi</th><td><strong>1 500</strong> TJS dan boshlab</td><td><strong>5 000</strong> TJS dan boshlab</td></tr><tr><th scope="row">Har oy</th><td><strong>100</strong> TJS dan boshlab</td><td>oylik to‘lov yo‘q</td></tr><tr><th scope="row">Yangilanish va yordam</th><td>doim ichida</td><td>6 oy bepul, keyin yiliga 1 000 TJS dan yoki faqat murojaat qilganda</td></tr><tr><th scope="row">Kimga qulay?</th><td>boshida kamroq xarajat qilmoqchi bo‘lsangiz</td><td>har oy to‘lab yurishni xohlamasangiz</td></tr></tbody>
+          <tbody><tr><th scope="row">Boshida to‘lanadi</th><td><strong>1 500</strong> TJS dan</td><td><strong>5 000</strong> TJS dan</td></tr><tr><th scope="row">Har oy</th><td><strong>100</strong> TJS dan</td><td>oylik to‘lov yo‘q</td></tr><tr><th scope="row">Yangilanish va yordam</th><td>doim ichida</td><td>6 oy bepul, keyin yiliga 1 000 TJS dan yoki murojaat bo‘yicha</td></tr><tr><th scope="row">Kimga qulay?</th><td>boshida kamroq to‘lamoqchi bo‘lsangiz</td><td>har oy to‘lashni xohlamasangiz</td></tr></tbody>
         </table>
       </div>
     </section>
 
-    <section class="section container">
-      <div class="section-head">
-        <h2>Narx va to‘lov bo‘yicha savollar</h2>
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ko‘p beriladigan savollar</h2>
+        </div>
+        <div class="faq-grid"><details><summary>To‘lashdan oldin bepul sinab ko‘rsa bo‘ladimi?</summary><p>Ha, 14 kun davomida «Business» tarifining barcha imkoniyatlari bepul beriladi.</p></details><details><summary>Qimmat kassa uskunasi olish shartmi?</summary><p>Yo‘q, oddiy Windows kompyuter yoki Android telefonning o‘zi yetarli. Telefonda kamera shtrix-kodni o‘qiydi.</p></details><details><summary>Keyinchalik kassa qo‘shish yoki tarifni o‘zgartirish mumkinmi?</summary><p>Ha, istalgan paytda qo‘shimcha kassa ulash yoki yuqori tarifga o‘tish mumkin.</p></details><details><summary>Bir marta sotib olganda 6 oydan keyin nima bo‘ladi?</summary><p>Dastur cheklovsiz ishlayveradi. Yordam kerak bo‘lsa yillik paket (1 000 TJS dan) yoki bir martalik yordam (100 / 250 TJS) olasiz. Xatolar doim bepul tuzatiladi.</p></details></div>
       </div>
-      <div class="faq-grid"><details><summary>To‘lashdan oldin bepul ishlatib ko‘rsa bo‘ladimi?</summary><p>Ha, albatta. 14 kun davomida «Business» tarifining barcha imkoniyatlarini bepul sinab ko‘rasiz. Ma’qul kelsa, keyin to‘lov usulini tanlaysiz.</p></details><details><summary>Alohida qimmat kassa apparati sotib olish kerakmi?</summary><p>Shart emas. Oddiy Windows kompyuter, noutbuk yoki Android telefonning o‘zi kassa bo‘lib ishlaydi. Telefonda kamera shtrix-kodni o‘qiydi.</p></details><details><summary>Keyinchalik kassa qo‘shilsa yoki tarifni o‘zgartirsa bo‘ladimi?</summary><p>Ha. Do‘koningiz kengaysa, istalgan vaqtda qo‘shimcha kassa qo‘shish (75 TJS/oy yoki 1 000 TJS bir marta) yoki keyingi tarifga o‘tish mumkin.</p></details><details><summary>Bir marta sotib olsam, 6 oydan keyin dastur o‘chib qolmaydimi?</summary><p>Yo‘q, dastur sizda ishlayveradi. 6 oydan so‘ng xohlasangiz yillik yordam paketini olasiz, xohlasangiz faqat yordam kerak bo‘lganda murojaat qilasiz (masofadan 100 TJS, borib ko‘rish 250 TJS). Dasturdagi xatolar esa doim bepul tuzatiladi.</p></details></div>
+    </section>
+    <section class="section container" id="demo">
+      <div class="cta-banner">
+        <div>
+          <h2>Sellary’ni o‘z do‘koningizda 14 kun bepul sinab ko‘ring</h2>
+          <p>Mutaxassisimiz dasturni o‘rnatib beradi, kassani jonli ko‘rsatadi va xodimlaringizga tushuntiradi.</p>
+        </div>
+        <button type="button" class="btn btn-white" data-open-demo>Demo olish <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
     </section>
   </main>
 
   <footer class="footer-wrap">
     <div class="container footer">
-      <a class="brand" href="../"><img src="../../assets/mark.svg" width="24" height="24" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="../"><img src="../../assets/mark.svg" width="23" height="23" alt="">sellary<span class="brand-dot">.</span></a>
       <nav class="footer-links" aria-label="Footer">
         <a href="../">Asosiy</a>
         <a href="./">Narxlar</a>
@@ -195,5 +238,41 @@
       </div>
     </div>
   </footer>
+
+  <!-- Billz-Style Demo Request Modal -->
+  <div class="modal-backdrop" id="demo-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Yopish">✕</button>
+      <div class="modal-head">
+        <span class="badge-pill" style="margin-bottom:4px"><span class="badge-dot"></span>14 kun Business tarifi bepul</span>
+        <h2 id="demo-modal-title">Bepul demo va maslahat olish</h2>
+        <p>Ism va raqamingizni qoldiring — dasturni do‘koningiz misolida ko‘rsatib, mos tarifni tanlashga yordam beramiz.</p>
+      </div>
+      <div class="selected-plan-chip" id="selected-plan-chip" hidden></div>
+      <form class="demo-form" id="demo-form" novalidate>
+        <div class="field">
+          <label for="demo-name">Ismingiz</label>
+          <input id="demo-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          <span class="field-error" id="demo-name-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-phone">Telefon raqamingiz</label>
+          <input id="demo-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="+992 yoki +998">
+          <span class="field-error" id="demo-phone-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-shop">Do‘koningiz turi</label>
+          <select id="demo-shop" name="shop"><option>Mahalla yoki oziq-ovqat do‘koni</option><option>Bir nechta kassali minimarket</option><option>Ulgurji savdo yoki ombor</option><option>Fastfud yoki kafe</option><option>Onlayn savdo</option><option>Boshqa yo‘nalish</option></select>
+        </div>
+        <div class="field">
+          <label for="demo-note">Qo‘shimcha izoh <span class="optional">(ixtiyoriy)</span></label>
+          <textarea id="demo-note" name="note" rows="2" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Demo so‘rash <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <div class="modal-trust"><svg class="icon"><use href="#i-shield"/></svg><span>14 kun bepul sinov · bank kartasi talab qilinmaydi</span></div>
+      </form>
+      <div class="demo-result" id="demo-result" hidden tabindex="-1"></div>
+    </div>
+  </div>
 </body>
 </html>

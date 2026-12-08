@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9fb">
-  <meta name="description" content="Бесплатно скачайте кассу Sellary для компьютера с Windows и телефона Android с официальной страницы выпусков GitHub.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Бесплатно скачайте кассу Sellary для Windows и Android с официального репозитория GitHub.">
   <meta property="og:title" content="Скачать Sellary — Windows, Android и Веб">
-  <meta property="og:description" content="Бесплатно скачайте кассу Sellary для компьютера с Windows и телефона Android с официальной страницы выпусков GitHub.">
+  <meta property="og:description" content="Бесплатно скачайте кассу Sellary для Windows и Android с официального репозитория GitHub.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://alisherrik.github.io/Sellary/assets/social.png">
   <meta property="og:url" content="https://alisherrik.github.io/Sellary/ru/download/">
@@ -29,6 +29,7 @@
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6M4 11v10h16V11M9 21v-7h6v7M3 9c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0Z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5M12 13v9M7 5.8l9 5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-5m5 5V6m5 10v-8"/></symbol>
@@ -37,7 +38,6 @@
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L4 6a2 2 0 0 0-1 2v11a2 2 0 0 0 2 2h15V8H5M20 12h-6v5h6m-3-2.5h.01"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 16V4h12v12H3Zm12-9h4l3 5v4h-7M1 16h2m4 0h10"/><circle cx="6" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-10 4a5 5 0 0 1 6 0M12 20h.01"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></symbol>
   <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m22 3-4 18-6-5-4 4v-7L22 3ZM2 10l20-7L8 13l-6-3Z"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
@@ -52,23 +52,27 @@
 
   <header class="header">
     <div class="container nav-bar">
-      <a class="brand" href="../"><img src="../../assets/mark.svg" width="28" height="28" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="../"><img src="../../assets/mark.svg" width="26" height="26" alt="">sellary<span class="brand-dot">.</span></a>
 
       <nav class="nav-links" id="nav-links" aria-label="Main">
         <a href="../">Главная</a>
-        <a href="../pricing/">Цены</a>
+        <a href="../pricing/">Тарифы</a>
         <a href="./" aria-current="page">Скачать</a>
         <a href="../../guide/">Инструкция</a>
       </nav>
 
       <div class="nav-right">
-        <div class="lang-switch" role="group" aria-label="Language"><a href="../../uz/download/" title="O‘zbek">UZ</a><a href="../../tj/download/" title="Тоҷикӣ">TJ</a><a href="./" title="Русский" aria-current="true">RU</a><a href="../../download/" title="English">EN</a></div>
-        <button type="button" class="theme-btn" id="theme-btn" aria-label="Сменить тему">
+        <div class="lang-select-wrap">
+          <svg class="icon lang-globe" aria-hidden="true"><use href="#i-globe"/></svg>
+          <select id="lang-select" class="lang-select" aria-label="Выбор языка"><option value="../../uz/download/">UZ · O‘zbek</option><option value="../../tj/download/">TJ · Тоҷикӣ</option><option value="./" selected>RU · Русский</option><option value="../../download/">EN · English</option></select>
+          <svg class="icon lang-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </div>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Тема">
           <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
         <a class="nav-signin" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Войти</a>
-        <a class="btn btn-primary nav-cta" href="../#demo">14 дней бесплатно</a>
+        <button type="button" class="btn btn-primary btn-sm nav-cta" data-open-demo>Получить демо</button>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Меню">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
@@ -78,84 +82,95 @@
 
   <main id="main">
     <section class="container page-hero">
-      <h1>Скачать кассу Sellary.</h1>
-      <p>Приложения кассы скачиваются бесплатно — вход по логину вашего магазина. Компьютер, телефон и браузер работают с одной общей базой.</p>
+      <h1>Скачать приложение.</h1>
+      <p>Касса скачивается бесплатно — войдите под аккаунтом своего магазина. Компьютер, телефон и браузер работают с единой базой.</p>
     </section>
 
-    <section class="container section-tight" data-release>
+    <section class="container" style="padding-bottom:36px" data-release>
       <div class="grid-3">
         <article class="card dl-card" id="download-windows">
           <div class="dl-head">
             <span class="icon-box"><svg class="icon"><use href="#i-monitor"/></svg></span>
-            <div><h3>Касса для Windows</h3><div class="dl-sub">Компьютер или ноутбук · 64-бит (.exe)</div></div>
+            <div><h3>Касса Windows</h3><div class="dl-sub">ПК и ноутбук · 64-бит (.exe)</div></div>
           </div>
           <a class="btn btn-primary" data-asset="windows" href="https://github.com/alisherrik/Sellary/releases/latest" rel="noopener"><svg class="icon"><use href="#i-download"/></svg>Скачать для Windows</a>
           <div class="dl-meta" data-meta="windows">Последняя версия на GitHub</div>
-          <ol class="dl-steps"><li>Запустите скачанный установщик (.exe).</li><li>Первый раз войдите с интернетом — товары загрузятся сами.</li><li>Дальше касса спокойно продаёт даже без интернета.</li></ol>
-          <div class="dl-req">Windows 10 или новее (64-бит).</div>
+          <ol class="dl-steps"><li>Запустите установщик (.exe).</li><li>Первый раз войдите с интернетом — товары загрузятся сами.</li><li>Дальше касса продаёт даже офлайн.</li></ol>
+          <div class="dl-req">Windows 10 и новее (64-бит).</div>
         </article>
 
         <article class="card dl-card" id="download-android">
           <div class="dl-head">
             <span class="icon-box"><svg class="icon"><use href="#i-phone"/></svg></span>
-            <div><h3>Касса для Android</h3><div class="dl-sub">APK-файл для смартфона · без Google Play</div></div>
+            <div><h3>Касса Android</h3><div class="dl-sub">APK для смартфона · без Google Play</div></div>
           </div>
           <a class="btn btn-primary" data-asset="android" href="https://github.com/alisherrik/Sellary/releases/latest" rel="noopener"><svg class="icon"><use href="#i-download"/></svg>Скачать APK</a>
           <div class="dl-meta" data-meta="android">Последняя версия на GitHub</div>
-          <ol class="dl-steps"><li>Откройте эту страницу на телефоне и скачайте APK.</li><li>Откройте файл и один раз разрешите установку из браузера.</li><li>Войдите при включённом интернете — дальше работает и офлайн.</li></ol>
-          <div class="dl-req">Android 7.0 или новее (телефон arm64).</div>
+          <ol class="dl-steps"><li>Скачайте APK на телефон.</li><li>Откройте файл и разрешите установку один раз.</li><li>Войдите в аккаунт — дальше работает и без сети.</li></ol>
+          <div class="dl-req">Android 7.0+ (смартфон arm64).</div>
         </article>
 
         <article class="card dl-card" id="download-web">
           <div class="dl-head">
             <span class="icon-box"><svg class="icon"><use href="#i-globe"/></svg></span>
-            <div><h3>Веб-версия в браузере</h3><div class="dl-sub">Для владельца и управляющего</div></div>
+            <div><h3>Веб-кабинет</h3><div class="dl-sub">Для владельца и управляющего</div></div>
           </div>
-          <a class="btn btn-secondary" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener"><svg class="icon"><use href="#i-globe"/></svg>Открыть веб-версию</a>
-          <div class="dl-meta">Ничего устанавливать не нужно</div>
-          <ol class="dl-steps"><li>Откройте в любом браузере на компьютере или телефоне.</li><li>Войдите по логину и паролю.</li><li>Управляйте складом, закупками, сотрудниками и смотрите прибыль.</li></ol>
-          <div class="dl-req">Для работы в браузере нужен интернет.</div>
+          <a class="btn btn-secondary" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener"><svg class="icon"><use href="#i-globe"/></svg>Открыть в браузере</a>
+          <div class="dl-meta">Установка не требуется</div>
+          <ol class="dl-steps"><li>Откройте в любом современном браузере.</li><li>Войдите по логину и паролю.</li><li>Управляйте складом, закупками и прибылью.</li></ol>
+          <div class="dl-req">Требуется подключение к интернету.</div>
         </article>
       </div>
 
-      <p style="margin-top:20px"><a class="link-arrow" href="https://github.com/alisherrik/Sellary/releases" rel="noopener">Все версии и список изменений на GitHub <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+      <p style="margin-top:16px"><a class="link-arrow" href="https://github.com/alisherrik/Sellary/releases" rel="noopener">Все версии на GitHub <svg class="icon"><use href="#i-arrow"/></svg></a></p>
     </section>
 
-    <section class="section container">
-      <article class="card showcase-row">
-        <div>
-          <h2>Как выглядит касса на компьютере</h2>
-          <p style="margin-top:12px">Чистый экран без лишних кнопок: клавиша F2 сразу ставит курсор в поиск штрихкода, на каждой карточке виден остаток, а справа — понятный чек.</p>
-        </div>
-        <img class="shot-img" src="../../assets/shot-windows-cashier.webp" width="1366" height="768" loading="lazy" decoding="async" alt="Экран кассы Sellary на Windows">
-      </article>
+    <section class="section section-alt">
+      <div class="container">
+        <article class="card showcase-row">
+          <div>
+            <h2>Экран кассы на компьютере</h2>
+            <p style="margin-top:8px">Ничего лишнего: клавиша F2 сразу переводит в поиск штрихкода, на каждой плитке виден остаток, справа — чек.</p>
+          </div>
+          <img class="shot-img" src="../../assets/shot-windows-cashier.webp" width="1366" height="768" loading="lazy" decoding="async" alt="Касса Sellary на Windows">
+        </article>
 
-      <article class="card showcase-row">
-        <div>
-          <h2>Та же касса в вашем телефоне</h2>
-          <p style="margin-top:12px">Удобно для небольшого прилавка, точки на рынке или второй кассы в час пик. Камера читает штрихкоды, а смешанная оплата принимается за пару секунд.</p>
-        </div>
-        <div class="phone-pair">
-          <img src="../../assets/shot-android-catalog.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Каталог товаров в Android-кассе">
-          <img src="../../assets/shot-android-payment.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Смешанная оплата в Android-кассе">
-        </div>
-      </article>
+        <article class="card showcase-row">
+          <div>
+            <h2>Касса в вашем смартфоне</h2>
+            <p style="margin-top:8px">Отлично подходит для небольшого прилавка или второй кассы в час пик. Камера читает штрихкоды, а смешанная оплата занимает секунды.</p>
+          </div>
+          <div class="phone-pair">
+            <img src="../../assets/shot-android-catalog.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Каталог в Android-кассе">
+            <img src="../../assets/shot-android-payment.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Оплата в Android-кассе">
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="section container">
       <div class="section-head">
-        <h2>Вопросы об установке и технике</h2>
+        <h2>Вопросы об оборудовании</h2>
       </div>
-      <div class="faq-grid"><details><summary>Как подключить принтер чеков и сканер?</summary><p>Подойдёт любой обычный сканер и принтер, на который уже умеет печатать ваш Windows-компьютер или Android-телефон. На телефоне вместо сканера можно использовать камеру.</p></details><details><summary>Обновление не прервёт продажу на кассе?</summary><p>Нет. Программа тихо покажет полоску о новой версии сверху, но никогда не начнёт обновляться посреди чека — обновитесь спокойно между сменами.</p></details><details><summary>Насколько защищены данные магазина?</summary><p>Данные каждой компании изолированы. Кассиру можно оставить только кассу, а закупочные цены и прибыль видеть только владельцу.</p></details></div>
+      <div class="faq-grid"><details><summary>Как подключить принтер и сканер?</summary><p>Подойдёт любой USB/Bluetooth-сканер и принтер чеков, подключённый к Windows или Android. На смартфоне сканер заменяет камера.</p></details><details><summary>Обновления не остановят кассу во время продажи?</summary><p>Нет, программа никогда не обновляется посреди чека — вы сами запускаете обновление между сменами.</p></details><details><summary>Безопасны ли данные магазина?</summary><p>База каждой компании изолирована, а права кассира и управляющего гибко настраиваются.</p></details></div>
+    </section>
+    <section class="section container" id="demo">
+      <div class="cta-banner">
+        <div>
+          <h2>Попробуйте Sellary на своём магазине 14 дней бесплатно</h2>
+          <p>Настроим кабинет вашей компании, покажем кассу в работе и поможем обучить продавцов.</p>
+        </div>
+        <button type="button" class="btn btn-white" data-open-demo>Получить демо <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
     </section>
   </main>
 
   <footer class="footer-wrap">
     <div class="container footer">
-      <a class="brand" href="../"><img src="../../assets/mark.svg" width="24" height="24" alt="">sellary<span class="brand-dot">.</span></a>
+      <a class="brand" href="../"><img src="../../assets/mark.svg" width="23" height="23" alt="">sellary<span class="brand-dot">.</span></a>
       <nav class="footer-links" aria-label="Footer">
         <a href="../">Главная</a>
-        <a href="../pricing/">Цены</a>
+        <a href="../pricing/">Тарифы</a>
         <a href="./">Скачать</a>
         <a href="../../guide/">Инструкция</a>
         <a href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Войти</a>
@@ -166,5 +181,41 @@
       </div>
     </div>
   </footer>
+
+  <!-- Billz-Style Demo Request Modal -->
+  <div class="modal-backdrop" id="demo-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Закрыть">✕</button>
+      <div class="modal-head">
+        <span class="badge-pill" style="margin-bottom:4px"><span class="badge-dot"></span>14 дней тарифа Business бесплатно</span>
+        <h2 id="demo-modal-title">Получить бесплатное демо</h2>
+        <p>Оставьте имя и телефон — покажем систему на примере вашего магазина и поможем выбрать тариф.</p>
+      </div>
+      <div class="selected-plan-chip" id="selected-plan-chip" hidden></div>
+      <form class="demo-form" id="demo-form" novalidate>
+        <div class="field">
+          <label for="demo-name">Ваше имя</label>
+          <input id="demo-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          <span class="field-error" id="demo-name-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-phone">Номер телефона</label>
+          <input id="demo-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="+992">
+          <span class="field-error" id="demo-phone-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-shop">Тип магазина</label>
+          <select id="demo-shop" name="shop"><option>Магазин у дома или продуктовый</option><option>Минимаркет с несколькими кассами</option><option>Опт или склад</option><option>Фастфуд или кафе</option><option>Онлайн-продажи</option><option>Другое</option></select>
+        </div>
+        <div class="field">
+          <label for="demo-note">Комментарий <span class="optional">(необязательно)</span></label>
+          <textarea id="demo-note" name="note" rows="2" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Получить демо <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <div class="modal-trust"><svg class="icon"><use href="#i-shield"/></svg><span>14 дней бесплатно · без привязки банковской карты</span></div>
+      </form>
+      <div class="demo-result" id="demo-result" hidden tabindex="-1"></div>
+    </div>
+  </div>
 </body>
 </html>
