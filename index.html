@@ -1,801 +1,290 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#05060b">
-  <meta name="description" content="Sellary is a till, stock, purchasing and money system for shops: an offline cashier for Windows and Android phones and a web back office. Prices in somoni, 14 days free.">
-  <meta property="og:title" content="Sellary — the till, stock and money of your shop in one system">
-  <meta property="og:description" content="A cashier for a Windows computer or an Android phone that keeps selling without internet, and a web back office for stock, purchasing, reports and money.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Sell from a computer or phone, track stock left, customer debts and clean profit. Keeps selling even offline.">
+  <meta property="og:title" content="Sellary — simple till, stock and debt tracking for shops">
+  <meta property="og:description" content="Sell from a computer or phone, track stock left, customer debts and clean profit. Keeps selling even offline.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://alisherrik.github.io/Sellary/assets/social.png">
-  <meta property="og:image:alt" content="Sellary: your whole shop, together.">
   <meta property="og:url" content="https://alisherrik.github.io/Sellary/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://alisherrik.github.io/Sellary/">
-  <link rel="alternate" hreflang="en" href="https://alisherrik.github.io/Sellary/">
+  <link rel="alternate" hreflang="uz" href="https://alisherrik.github.io/Sellary/uz/">
+  <link rel="alternate" hreflang="tg" href="https://alisherrik.github.io/Sellary/tj/">
   <link rel="alternate" hreflang="ru" href="https://alisherrik.github.io/Sellary/ru/">
+  <link rel="alternate" hreflang="en" href="https://alisherrik.github.io/Sellary/">
   <link rel="alternate" hreflang="x-default" href="https://alisherrik.github.io/Sellary/">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <link rel="preload" href="./assets/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preconnect" href="https://api.github.com" crossorigin>
-  <script>try{if(localStorage.getItem('sellary-theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script>try{if(localStorage.getItem('sellary-ui-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
   <link rel="stylesheet" href="./styles.css">
   <script src="./script.js" defer></script>
-  <title>Sellary — the till, stock and money of your shop in one system</title>
+  <title>Sellary — simple till, stock and debt tracking for shops</title>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- Real-time WebGL Fluid & Topographic Stage (Lusion / Active Theory) -->
-  <div class="ambient-stage" aria-hidden="true">
-    <canvas id="webgl-canvas"></canvas>
-    <div class="ambient-vignette"></div>
-  </div>
-  <!-- Architectural Structural Rails (Attio) -->
-  <div class="arch-rails" aria-hidden="true"></div>
-
+  <a class="skip-link" href="#main">Skip to main content</a>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6M4 11v10h16V11M9 21v-7h6v7M3 9c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0Z"/></symbol>
-    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5M12 13v9M7 5.8l9 5"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-5m5 5V6m5 10v-8"/></symbol>
-    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l3-9H6M9 19h.01M18 19h.01"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 3a4 4 0 0 1 0 8m3 3a6 6 0 0 1 3 5v2"/></symbol>
-    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L4 6a2 2 0 0 0-1 2v11a2 2 0 0 0 2 2h15V8H5M20 12h-6v5h6m-3-2.5h.01"/></symbol>
-    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 16V4h12v12H3Zm12-9h4l3 5v4h-7M1 16h2m4 0h10"/><circle cx="6" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></symbol>
-    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-10 4a5 5 0 0 1 6 0M12 20h.01"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
-    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m22 3-4 18-6-5-4 4v-7L22 3ZM2 10l20-7L8 13l-6-3Z"/></symbol>
-    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 7v10m3-10v10m4-10v10m3-10v10"/></symbol>
-    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16m0 5v-5h5M3 12a9 9 0 0 1 15.5-6.2L21 8m0-5v5h-5"/></symbol>
-    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3V8Z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
-    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-2M6 14h12v7H6v-7Z"/></symbol>
-    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12Z"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
-  </defs></svg>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6M4 11v10h16V11M9 21v-7h6v7M3 9c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0Z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5M12 13v9M7 5.8l9 5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-5m5 5V6m5 10v-8"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l3-9H6M9 19h.01M18 19h.01"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 3a4 4 0 0 1 0 8m3 3a6 6 0 0 1 3 5v2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L4 6a2 2 0 0 0-1 2v11a2 2 0 0 0 2 2h15V8H5M20 12h-6v5h6m-3-2.5h.01"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 16V4h12v12H3Zm12-9h4l3 5v4h-7M1 16h2m4 0h10"/><circle cx="6" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-10 4a5 5 0 0 1 6 0M12 20h.01"/></symbol>
+  <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m22 3-4 18-6-5-4 4v-7L22 3ZM2 10l20-7L8 13l-6-3Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</defs></svg>
 
-  <!-- Floating Glass Command Capsule Header -->
   <header class="header">
-    <div class="nav-wrap container">
-      <a class="brand" href="#" aria-label="Sellary home"><img src="./assets/mark.svg" width="30" height="30" alt="">sellary<span class="brand-dot">.</span></a>
+    <div class="container nav-bar">
+      <a class="brand" href="./"><img src="./assets/mark.svg" width="26" height="26" alt="">sellary<span class="brand-dot">.</span></a>
 
-      <nav id="navigation" aria-label="Main navigation">
-        <a href="#workspace">Features</a>
-        <a href="#platforms">Platforms</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">Questions</a>
-        <a href="#download">Download</a>
-        <a class="nav-login" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Sign in</a>
-        <a class="nav-demo" href="#demo">Get a demo</a>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="./" aria-current="page">Overview</a>
+        <a href="./pricing/">Pricing</a>
+        <a href="./download/">Download</a>
+        <a href="./guide/">Guide</a>
       </nav>
 
-      <div class="nav-tools">
-        <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Quick navigation">
-          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-          <span>Quick jump</span>
-          <kbd class="kbd">⌘K</kbd>
-        </button>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme">
-          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
-        <div class="language-switch" role="group" aria-label="Page language">
-          <a href="./" lang="en" hreflang="en" data-language="en" aria-current="page" aria-label="English">EN</a>
-          <a href="./ru/" lang="ru" hreflang="ru" data-language="ru" aria-label="Русский">RU</a>
+      <div class="nav-right">
+        <div class="lang-select-wrap">
+          <svg class="icon lang-globe" aria-hidden="true"><use href="#i-globe"/></svg>
+          <select id="lang-select" class="lang-select" aria-label="Language"><option value="./uz/">UZ · O‘zbek</option><option value="./tj/">TJ · Тоҷикӣ</option><option value="./ru/">RU · Русский</option><option value="./" selected>EN · English</option></select>
+          <svg class="icon lang-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
         </div>
-        <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation"><span></span><span></span></button>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <a class="nav-signin" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Sign in</a>
+        <button type="button" class="btn btn-primary btn-sm nav-cta" data-open-demo>Get a demo</button>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- HERO: Kinetic Headline + Interactive 3D POS Playground -->
-    <section class="hero container">
-      <div class="hero-copy">
-        <div class="hero-badge">
-          <span class="status-dot"></span>
-          <span>Every Business plan feature is free for 14 days</span>
-        </div>
-        <h1>Your whole shop.<br>Finally, <span>together.</span></h1>
-        <p>A till on a computer or a phone, stock, purchasing, customer debts and money in one system. The till keeps selling when the internet drops.</p>
-        <div class="actions">
-          <a class="button primary" href="#demo">Get a demo <svg class="icon"><use href="#i-arrow"/></svg></a>
-          <a class="button secondary" href="#download"><svg class="icon"><use href="#i-download"/></svg>Download the cashier</a>
-        </div>
-        <ul class="platform-chips" aria-label="Where Sellary works">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg>Windows x64</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Android arm64</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Web Back Office</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Offline-first</li>
-        </ul>
-      </div>
-
-      <div class="hero-visual" aria-label="Illustrative Sellary checkout preview">
-        <div class="hero-glow-orb" aria-hidden="true"></div>
-        <div class="checkout-preview">
-          <div class="preview-top">
-            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="mini-brand"><img src="./assets/mark.svg" width="19" height="19" alt=""> sellary.</span>
-            <div class="preview-controls">
-              <button type="button" class="net-toggle" id="net-toggle" title="Simulate offline mode">
-                <span class="net-dot"></span><span class="net-text">Online</span>
-              </button>
-              <span class="store-label">The neighborhood shop <span class="avatar">S</span></span>
-            </div>
-          </div>
-
-          <div class="checkout-body">
-            <aside class="mini-rail" aria-hidden="true">
-              <svg class="icon selected"><use href="#i-cart"/></svg>
-              <svg class="icon"><use href="#i-box"/></svg>
-              <svg class="icon"><use href="#i-users"/></svg>
-              <svg class="icon"><use href="#i-chart"/></svg>
-              <svg class="icon"><use href="#i-wallet"/></svg>
-            </aside>
-
-            <div class="mini-catalog">
-              <div class="mini-heading">Point of sale <span>Shift #43 · Live playground</span></div>
-              <label class="mini-search-wrap">
-                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-                <input type="search" id="mini-search-input" class="mini-search-input" placeholder="Search products or scan a barcode" autocomplete="off">
-                <kbd class="kbd" aria-hidden="true">F2</kbd>
-              </label>
-              <div class="mini-chips" role="group" aria-label="Filter demo products">
-                <button type="button" class="mini-chip active" data-pos-cat="all">All products</button>
-                <button type="button" class="mini-chip" data-pos-cat="groceries">Groceries</button>
-                <button type="button" class="mini-chip" data-pos-cat="drinks">Drinks</button>
-              </div>
-              <div class="product-grid" id="hero-products"></div>
-            </div>
-
-            <div class="mini-receipt">
-              <div class="receipt-header"><strong>Current sale</strong><span id="item-count">3 items</span></div>
-              <div id="receipt-lines"></div>
-              <div class="receipt-bottom">
-                <div class="subtotal"><span>Subtotal</span><span id="subtotal">50.00</span></div>
-                <div class="receipt-total"><span>Total</span><strong><span id="cart-total">50.00</span> <small>TJS</small></strong></div>
-                <div class="payment-methods">
-                  <button type="button" class="pay-method-btn active">Cash</button>
-                  <button type="button" class="pay-method-btn">Card</button>
-                  <button type="button" class="pay-method-btn">Split</button>
-                </div>
-                <button type="button" class="demo-pay" id="demo-pay">Complete sale <svg class="icon"><use href="#i-arrow"/></svg></button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="receipt-toast" id="receipt-toast" role="status">
-          <span class="toast-check"><svg class="icon"><use href="#i-check"/></svg></span>
-          <div><strong>Everything adds up.</strong><span>Sales, stock, and money. Connected.</span></div>
-        </div>
-        <span class="visual-caption">// Interactive POS preview — add products, filter, or toggle Offline mode above.</span>
-      </div>
-    </section>
-
-    <!-- AUDIENCE STRIP -->
-    <section class="audience" id="who" aria-labelledby="who-title">
-      <div class="container">
-        <div class="audience-head">
-          <h2 id="who-title" class="audience-title">00 / Who it is for</h2>
-        </div>
-        <ul class="audience-list">
-          <li>
-            <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#i-shop"/></svg></span>
-            <div><strong>Neighborhood and grocery shops</strong><span>Barcode or name search, sales by piece and by weight, customers who pay later.</span></div>
-          </li>
-          <li>
-            <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span>
-            <div><strong>Mini-markets with several tills</strong><span>Each till keeps its own sales queue; the stock and the money are shared.</span></div>
-          </li>
-          <li>
-            <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span>
-            <div><strong>Wholesale and stockrooms</strong><span>Sell by the piece, the pack or the box; goods arrive at their real purchase price.</span></div>
-          </li>
-          <li>
-            <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg></span>
-            <div><strong>Shops that also sell online</strong><span>A Telegram storefront with pickup and delivery; orders land in the same system.</span></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 01 / PLATFORMS BENTO -->
-    <section class="platforms section container reveal" id="platforms" aria-labelledby="platforms-title">
-      <div class="section-intro">
-        <div class="section-intro-main">
-          <span class="eyebrow"><span class="eyebrow-index">01 /</span> Platforms</span>
-          <h2 id="platforms-title">A computer, a phone<br>and a browser. <span>One shop.</span></h2>
-        </div>
-        <p>All three work with the same catalog, the same customers and the same money. Pick what fits your counter, or use them together.</p>
-      </div>
-
-      <div class="platform-grid">
-        <article class="bento-card platform-card platform-windows">
-          <div class="platform-head">
-            <span class="platform-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>
-            <div><h3>Cashier for Windows</h3><p class="platform-kind">Desktop app · works offline</p></div>
-          </div>
-          <p>A till for the counter computer. The catalog and sales are kept on the computer, so a dropped connection does not stop the queue.</p>
-          <ul class="check-list">
-            <li>Barcode scanner or name search; F2 jumps to the barcode field</li>
-            <li>Cash, card, mobile payment, credit, or several at once</li>
-            <li>Shifts, sales history, customers and their debts</li>
-            <li>Receipt printing; new versions arrive in the app itself</li>
-          </ul>
-          <figure class="shot shot-desktop">
-            <div class="shot-frame">
-              <img src="./assets/shot-windows-cashier.webp" width="1366" height="768" loading="lazy" decoding="async" alt="The Sellary cashier for Windows: a product catalog with stock left, and a receipt with four lines totalling 274.40 somoni.">
-            </div>
-            <figcaption>The real app, with a demo shop’s data.</figcaption>
-          </figure>
-          <a class="button secondary" href="#download-windows">Download for Windows <svg class="icon"><use href="#i-arrow"/></svg></a>
-        </article>
-
-        <article class="bento-card platform-card platform-android">
-          <div class="platform-head">
-            <span class="platform-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
-            <div><h3>Cashier for Android</h3><p class="platform-kind">The same till on a phone · works offline</p></div>
-          </div>
-          <p>Everything the computer till does, in your pocket. Handy for a small counter, a market stall or a second till at rush hour.</p>
-          <ul class="check-list">
-            <li>The phone camera reads barcodes</li>
-            <li>Sales are saved on the phone and sent when there is a connection</li>
-            <li>Receipts print through Android’s system printing</li>
-            <li>The app offers new versions itself</li>
-          </ul>
-          <div class="phone-shots">
-            <figure class="shot shot-phone"><img src="./assets/shot-android-catalog.webp" width="600" height="1298" loading="lazy" decoding="async" alt="The Sellary cashier on an Android phone: a product catalog with a barcode search field and the camera scan button."></figure>
-            <figure class="shot shot-phone"><img src="./assets/shot-android-payment.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Payment on the Android cashier: 194 somoni split between 20 in cash and 174 by card."></figure>
-          </div>
-          <a class="button secondary" href="#download-android">Download the APK <svg class="icon"><use href="#i-arrow"/></svg></a>
-        </article>
-
-        <article class="bento-card platform-card platform-web">
-          <div class="platform-head">
-            <span class="platform-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
-            <div><h3>Web back office</h3><p class="platform-kind">In any browser · nothing to install</p></div>
-          </div>
-          <p>Where the owner and the manager work: the catalog and prices, deliveries, counts, reports, money and staff access.</p>
-          <div class="browser-art" aria-hidden="true">
-            <div class="browser-bar"><span></span><span></span><span></span><div class="browser-url">sellary.app / stock</div></div>
-            <div class="browser-body">
-              <ul class="browser-nav">
-                <li>Register</li><li>Sales</li><li>Customers</li><li class="on">Stock</li><li>Purchasing</li><li>Reports</li><li>Money</li><li>Settings</li>
-              </ul>
-              <div class="browser-main">
-                <div class="bm-kpis">
-                  <div class="bm-kpi"><small>FIFO Stock</small><strong>418 SKU</strong></div>
-                  <div class="bm-kpi"><small>Net Revenue</small><strong>1 200 TJS</strong></div>
-                  <div class="bm-kpi"><small>Till</small><strong>Matches</strong></div>
-                </div>
-                <span class="bm-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              </div>
-            </div>
-          </div>
-          <ul class="check-list">
-            <li>Stock, purchasing, write-offs and stocktakes</li>
-            <li>Reports, profit and the money in every account</li>
-            <li>Staff and access to each section</li>
-          </ul>
-          <a class="button secondary" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Open the web version <svg class="icon"><use href="#i-arrow"/></svg></a>
-        </article>
-      </div>
-    </section>
-
-    <!-- 02 / CONNECTED WORKSPACE -->
-    <section class="workspace section container reveal" id="workspace">
-      <div class="section-intro">
-        <div class="section-intro-main">
-          <span class="eyebrow"><span class="eyebrow-index">02 /</span> Connected Ledger</span>
-          <h2>Five jobs of a shop.<br><span>One system.</span></h2>
-        </div>
-        <p>Selling, stock, purchasing, money and reports are connected: a sale moves the stock and the till at once, and every number leads back to its documents.</p>
-      </div>
-
-      <div class="workspace-shell">
-        <div class="workspace-tabs" role="tablist" aria-label="Explore the Sellary workspace">
-          <button id="tab-pos" role="tab" aria-selected="true" aria-controls="workspace-panel" data-view="pos"><svg class="icon"><use href="#i-cart"/></svg>Selling</button>
-          <button id="tab-inventory" role="tab" aria-selected="false" aria-controls="workspace-panel" tabindex="-1" data-view="inventory"><svg class="icon"><use href="#i-box"/></svg>Stock</button>
-          <button id="tab-purchasing" role="tab" aria-selected="false" aria-controls="workspace-panel" tabindex="-1" data-view="purchasing"><svg class="icon"><use href="#i-truck"/></svg>Purchasing</button>
-          <button id="tab-money" role="tab" aria-selected="false" aria-controls="workspace-panel" tabindex="-1" data-view="money"><svg class="icon"><use href="#i-wallet"/></svg>Money</button>
-          <button id="tab-reports" role="tab" aria-selected="false" aria-controls="workspace-panel" tabindex="-1" data-view="reports"><svg class="icon"><use href="#i-chart"/></svg>Reports</button>
-        </div>
-        <div id="workspace-panel" class="workspace-panel" role="tabpanel" aria-labelledby="tab-pos" tabindex="0">
-          <div class="workspace-description">
-            <h3>A smooth sale. A clear record.</h3>
-            <p>Search products, take split payments, and keep receipts connected to inventory and finance. Enable JavaScript to explore the interactive preview.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 / OFFLINE-FIRST ENGINE -->
-    <section class="section container reveal" id="offline">
-      <div class="offline-card">
-        <div class="offline-copy">
-          <div class="offline-indicator"><span></span>Connection lost. Business continues.</div>
-          <h2>The internet can wait.<br>Your customers can’t.</h2>
-          <p>The Windows and Android cashiers keep the catalog and the sales on the device. Keep selling, look up customers and take debt repayments offline. When the connection is back, the queue goes to the server by itself.</p>
-          <div class="offline-points">
-            <span><svg class="icon"><use href="#i-check"/></svg>Local sale history</span>
-            <span><svg class="icon"><use href="#i-check"/></svg>Automatic sync queue</span>
-            <span><svg class="icon"><use href="#i-check"/></svg>Duplicate-safe receipts</span>
-          </div>
-          <p class="offline-footnote">An internet connection is required for initial setup. Offline data reflects the last sync. Browser checkout requires a server connection.</p>
-        </div>
-
-        <div class="sync-visual">
-          <div class="sync-header">
-            <svg class="icon"><use href="#i-wifi"/></svg>
-            <span>Your register</span>
-            <button type="button" class="offline-label" id="sync-toggle-btn" title="Click to toggle connection state">Offline</button>
-          </div>
-          <div class="sync-sale">
-            <div><span>Receipt #1042</span><strong>50.00 <small>TJS</small></strong></div>
-            <span class="saved-label" id="sync-saved-label">Saved on this device</span>
-          </div>
-          <div class="sync-flow">
-            <span class="flow-line"></span>
-            <span class="sync-node"><svg class="icon"><use href="#i-check"/></svg></span>
-            <div><strong>Stored safely in the queue</strong><span>Ready to send when you reconnect</span></div>
-          </div>
-          <div class="sync-flow">
-            <span class="flow-line"></span>
-            <span class="sync-node hollow"><svg class="icon"><use href="#i-box"/></svg></span>
-            <div><strong>Back in sync</strong><span>Receipts are sent with their original timestamps</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 / TELEGRAM COMMERCE -->
-    <section class="shop-section section container reveal" id="online-store">
-      <div class="shop-layout">
-        <div class="shop-art" aria-label="Illustrative mobile storefront and order management preview">
-          <div class="art-caption">// Telegram Mini App · tap + to test basket</div>
-          <div class="phone">
-            <div class="phone-top"><span>9:41</span><span class="phone-camera"></span><svg class="icon"><use href="#i-wifi"/></svg></div>
-            <div class="telegram-bar"><svg class="icon"><use href="#i-telegram"/></svg>Sellary Shop<span>Mini App</span></div>
-            <div class="phone-body">
-              <div class="phone-shop-title">Your local favorites.<br>Now a tap away.</div>
-              <div class="phone-search"><svg class="icon"><use href="#i-search"/></svg>Find something good</div>
-              <div class="phone-categories"><span>All</span><span>Groceries</span><span>Drinks</span></div>
-              <div id="phone-products" class="phone-products"></div>
-              <div class="phone-cart"><svg class="icon"><use href="#i-cart"/></svg>Your basket<span id="phone-cart-count">3 items</span></div>
-            </div>
-            <div class="phone-home"></div>
-          </div>
-          <div class="order-notification">
-            <span class="order-icon"><svg class="icon"><use href="#i-shop"/></svg></span>
-            <div><strong>A new way to reach your customers.</strong><span>Online orders, in your workspace.</span></div>
-          </div>
-        </div>
-
-        <div class="shop-copy">
-          <span class="eyebrow"><span class="eyebrow-index">04 /</span> Telegram Storefront</span>
-          <h2>Your shop.<br>Beyond your<br><span>shopfront.</span></h2>
-          <p>Give your products a place online with Sellary’s Telegram storefront. Customers browse, fill their basket, and order without leaving a familiar app.</p>
-          <ul class="check-list">
-            <li>Publish selected products from your catalog</li>
-            <li>Search and filter by shop or category</li>
-            <li>Offer pickup, delivery, or both</li>
-            <li>Collect contact details, addresses, and order notes</li>
-            <li>Track new, active, completed, and canceled orders</li>
-          </ul>
-          <p class="honest-note">Online orders come into your workspace. Complete the sale at the register to record payment and deduct stock.</p>
-          <a class="text-link" href="#feature-shop">Explore the online store <svg class="icon"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 / 12-MODULE ARCHITECTURE DIRECTORY -->
-    <section class="features-section section container reveal" id="features">
-      <div class="section-intro">
-        <div class="section-intro-main">
-          <span class="eyebrow"><span class="eyebrow-index">05 /</span> Module Architecture</span>
-          <h2>A place for every<br><span>part of your shop.</span></h2>
-        </div>
-        <p>The details matter. Explore the tools behind the counter, beyond the shelves, and underneath every number.</p>
-      </div>
-
-      <div class="feature-filters" role="group" aria-label="Filter modules">
-        <button type="button" class="feature-filter-btn active" data-feature-filter="all">All modules (12)</button>
-        <button type="button" class="feature-filter-btn" data-feature-filter="counter">Counter & sales</button>
-        <button type="button" class="feature-filter-btn" data-feature-filter="stock">Stock & supply</button>
-        <button type="button" class="feature-filter-btn" data-feature-filter="control">Money, access & data</button>
-      </div>
-
-      <div class="feature-directory" id="feature-directory">
-        <article class="bento-card feature-group" id="feature-register" data-cat="counter">
-          <div class="feature-title"><span class="feature-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span><h3>Point of sale</h3></div>
-          <p>Keep checkout moving with product search, barcode entry, clear basket totals, and flexible payments.</p>
-          <details><summary>What’s included<span class="sr-only"> in Point of sale</span></summary><ul><li>Search by product name or barcode; sell by the configured unit.</li><li>Combine cash, configured non-cash methods, and customer credit on one receipt.</li><li>Record every payment tender separately, with totals checked to the cent.</li><li>Open receipt history and handle returns or cancellations according to permissions.</li><li>Online checkout checks available stock before completing a sale.</li></ul></details>
-        </article>
-
-        <article class="bento-card feature-group" id="feature-inventory" data-cat="stock">
-          <div class="feature-title"><span class="feature-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span><h3>Products & inventory</h3></div>
-          <p>Give every product a record, every movement a reason, and every purchase cost a place in your inventory.</p>
-          <details><summary>What’s included<span class="sr-only"> in Products & inventory</span></summary><ul><li>Manage categories, barcodes, selling prices, units, and product availability.</li><li>Track stock through FIFO purchase layers and inventory movement history.</li><li>Count physical stock with an absolute quantity and a conflict check against the opening balance.</li><li>Review stocktakes by date, reason, user, direction, and product.</li><li>See low-stock products and keep product edits separate from stock adjustments.</li></ul></details>
-        </article>
-
-        <article class="bento-card feature-group" id="feature-purchasing" data-cat="stock">
-          <div class="feature-title"><span class="feature-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span><h3>Suppliers & purchasing</h3></div>
-          <p>Keep supplier details, orders, deliveries, and purchase costs connected from the start.</p>
-          <details><summary>What’s included<span class="sr-only"> in Suppliers & purchasing</span></summary><ul><li>Create and manage supplier records and purchase orders.</li><li>Receive goods against an order and add them to stock layers.</li><li>Track incoming items and inspect purchase documents.</li><li>Compare purchase prices and review purchasing reports.</li><li>Cancel eligible purchase documents within the reconciliation rules.</li></ul></details>
-        </article>
-
-        <article class="bento-card feature-group" id="feature-customers" data-cat="counter">
-          <div class="feature-title"><span class="feature-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Customers & credit</h3></div>
-          <p>Know who bought what, what they owe, and which payments brought their balance down.</p>
-          <details><summary>What’s included<span class="sr-only"> in Customers & credit</span></summary><ul><li>Maintain customer records and view their purchase and ledger history.</li><li>Attach credit to an identified customer, including a credit portion of a split sale.</li><li>Record debt repayments and follow the remaining balance.</li><li>Settle outstanding debt first when goods from a credit sale are returned.</li><li>Use the desktop cashier’s locally synced customer records and repayment queue offline.</li></ul></details>
-        </article>
-
-        <article class="bento-card feature-group" id="feature-finance" data-cat="control">
-          <div class="feature-title"><span class="feature-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span><h3>Money & accounts</h3></div>
-          <p>Keep the drawer, non-cash accounts, and money movements understandable at the end of the day.</p>
-          <details><summary>What’s included<span class="sr-only"> in Money & accounts</span></summary><ul><li>Track the till and configured payment accounts.</li><li>Record deposits, withdrawals, account transfers, and balance adjustments.</li><li>Keep sales tenders separate from later customer debt repayments.</li><li>Report actual money refunded separately from debt settled by a return.</li><li>Trace balances back to sales, repayments, refunds, and money movements.</li></ul></details>
-        </article>
-
-        <article class="bento-card feature-group" id="feature-reports" data-cat="control">
-          <div class="feature-title"><span class="feature-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Reports & analytics</h3></div>
-          <p>Look past turnover to the costs, returns, products, and patterns that explain your shop’s performance.</p>
-          <details><summary>What’s included<span class="sr-only"> in Reports & analytics</span></summary><ul><li>Review sales trends, receipt counts, top products, and low stock.</li><li>Separate turnover, returns, net revenue, cost of goods, and profit.</li><li>See write-off cost and profit after write-offs without changing gross profit’s meaning.</li><li>Review purchase reports, price changes, and reconciliation-period reports.</li><li>Use company-local dates and inspect historical periods.</li></ul></details>
-        </article>
-
-        <article class="bento-card feature-group" id="feature-shop" data-cat="counter">
-          <div class="feature-title"><span class="feature-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-shop"/></svg></span><h3>Online store & Telegram</h3></div>
-          <p>Turn selected products into a browsable storefront and bring incoming orders into your workspace.</p>
-          <details><summary>What’s included<span class="sr-only"> in Online store & Telegram</span></summary><ul><li>Publish selected catalog products in the Telegram marketplace.</li><li>Let shoppers search products and filter by shop or category.</li><li>Provide product details, a basket, checkout, and order history.</li><li>Offer pickup and delivery when enabled; collect contact details, addresses, and notes.</li><li>Confirm, complete, or cancel orders with a reason. Online orders alone do not deduct stock or record a sale.</li></ul></details>
-        </article>
-
-        <article class="bento-card feature-group" id="feature-desktop" data-cat="counter">
-          <div class="feature-title"><span class="feature-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></span><h3>Offline cashier: Windows and Android</h3></div>
-          <p>Keep trading through a connection drop, with local records and a visible path back to sync.</p>
-          <details><summary>What’s included<span class="sr-only"> in Offline cashier: Windows and Android</span></summary><ul><li>Download the catalog after signing in and registering the device online.</li><li>Store sales and local sale history on the cashier computer or phone.</li><li>Look up synced customers, view debts, and queue repayments offline.</li><li>Send pending records when connectivity returns, with duplicate protection.</li><li>Inspect sync states, retry failed records, and receive desktop update notifications.</li></ul></details>
-        </article>
-
-        <article class="bento-card feature-group" id="feature-shifts" data-cat="counter">
-          <div class="feature-title"><span class="feature-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span><h3>Cash shifts & counts</h3></div>
-          <p>Open with a real count, close with a real count, and understand the drawer in between.</p>
-          <details><summary>What’s included<span class="sr-only"> in Cash shifts & counts</span></summary><ul><li>Open and close shifts with physically counted cash.</li><li>Read expected cash from the same till balance used by Finance.</li><li>Compare expected and counted cash and record the reconciliation adjustment.</li><li>Review shift payment totals and actual refunds.</li><li>Surface late arrivals so records outside the shift window stay explainable.</li></ul></details>
-        </article>
-
-        <article class="bento-card feature-group" id="feature-writeoffs" data-cat="stock">
-          <div class="feature-title"><span class="feature-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span><h3>Write-offs & supplier returns</h3></div>
-          <p>Record damaged, spoiled, or defective goods as documents with the costs they actually consumed.</p>
-          <details><summary>What’s included<span class="sr-only"> in Write-offs & supplier returns</span></summary><ul><li>Create write-off documents with product lines and quantities.</li><li>Keep the reason separate from the disposition: disposal or return to supplier.</li><li>Use FIFO consumption and freeze the actual consumed costs on the document.</li><li>Review loss costs separately from sales turnover.</li><li>Record a supplier’s cash refund as a separate finance movement when money actually changes hands.</li></ul></details>
-        </article>
-
-        <article class="bento-card feature-group" id="feature-companies" data-cat="control">
-          <div class="feature-title"><span class="feature-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Companies, people & access</h3></div>
-          <p>Put each business in its own workspace and give each teammate the access their job needs.</p>
-          <details><summary>What’s included<span class="sr-only"> in Companies, people & access</span></summary><ul><li>Select a company after signing in and keep its business data isolated.</li><li>Manage company settings and member access.</li><li>Grant module permissions with user or manager access; administrators can manage the company.</li><li>Configure the storefront, delivery, pickup, and published products.</li><li>Keep the global owner panel separate from company business sessions.</li></ul></details>
-        </article>
-
-        <article class="bento-card feature-group" id="feature-reconciliation" data-cat="control">
-          <div class="feature-title"><span class="feature-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><h3>Reconciliation & data confidence</h3></div>
-          <p>Close a trading period with traceable records and checks that explain discrepancies.</p>
-          <details><summary>What’s included<span class="sr-only"> in Reconciliation & data confidence</span></summary><ul><li>Declare a reconciliation cutoff after running consistency checks.</li><li>Protect earlier sales, purchase documents, and returns from ordinary edits.</li><li>Carry forward stock, FIFO layers, customer debts, money, and open purchase orders.</li><li>Compare derived totals with independent records, grouped by company.</li><li>Keep drift findings distinct from known facts such as late offline receipts.</li></ul></details>
-        </article>
-      </div>
-    </section>
-
-    <!-- 06 / AI MCP CONNECTOR -->
-    <section class="ai-section section container reveal">
-      <div class="ai-copy">
-        <span class="eyebrow"><span class="eyebrow-index">06 /</span> Model Context Protocol</span>
-        <span class="ai-symbol"><svg class="icon"><use href="#i-spark"/></svg></span>
-        <h2>Your business has answers.<br>Ask better questions.</h2>
-        <p>Connect a compatible AI assistant through Sellary’s MCP connector. Explore your catalog, reports, and business records through the tools your company allows.</p>
-        <a class="text-link" href="./guide/ai-connector/" target="_blank" rel="noopener noreferrer">Read the connector guide <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <p class="honest-note">Requires the AI module and appropriate permissions. Record access is separate from report access. Purchase writes require a signed preview and explicit commit.</p>
-      </div>
-
-      <div class="bento-card ai-conversation">
-        <div class="ai-chat-top"><svg class="icon"><use href="#i-spark"/></svg>Connected to Sellary<span><span class="status-dot"></span>Permission-aware</span></div>
-        <div class="user-message">Help me understand what’s happening in my shop.</div>
-        <div class="assistant-message">
-          <span class="assistant-mark"><img src="./assets/mark.svg" width="28" height="28" alt="Sellary"></span>
-          <div>
-            <strong>Let’s look at the business, together.</strong>
-            <p>Explore sales and profit reports, find products, inspect purchase documents, or review customer balances.</p>
-            <div class="ai-tools"><span>Reports</span><span>Catalog</span><span>Business records</span></div>
-          </div>
-        </div>
-        <div class="ai-guard"><svg class="icon"><use href="#i-lock"/></svg>Company access and permissions checked on every call</div>
-        <span class="demo-label">Example conversation · capabilities depend on granted access</span>
-      </div>
-    </section>
-
-    <!-- 07 / HOW TO START & DATA TRUST -->
-    <section class="start-section container section reveal" id="start" aria-labelledby="start-title">
-      <div class="section-intro">
-        <div class="section-intro-main">
-          <span class="eyebrow"><span class="eyebrow-index">07 /</span> Onboarding & Security</span>
-          <h2 id="start-title">How to start.<br><span>Three steps.</span></h2>
-        </div>
-        <p>No hardware to buy up front: a computer with Windows or an Android phone is enough for the till.</p>
-      </div>
-
-      <ol class="start-steps">
-        <li class="bento-card"><span class="step">01</span><h3>Ask for a demo.</h3><p>Leave your name and phone. We show Sellary at work, answer questions and help you pick a plan.</p></li>
-        <li class="bento-card"><span class="step">02</span><h3>We set up your company.</h3><p>We create your company and the owner’s account. You add products, staff and payment methods in the web version.</p></li>
-        <li class="bento-card"><span class="step">03</span><h3>Install the till and sell.</h3><p>Download the cashier to a computer or a phone and sign in: the catalog loads by itself. From then on it sells with or without internet.</p></li>
-      </ol>
-
-      <div class="trust-section" id="trust" aria-labelledby="trust-title">
-        <h3 id="trust-title" class="trust-title">What keeps your data and your receipts safe</h3>
-        <ul class="trust-grid">
-          <li class="bento-card"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><strong>Each company is separate</strong><span>A login opens one company at a time, and its data is kept apart from every other shop’s.</span></li>
-          <li class="bento-card"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><strong>Access by section</strong><span>A cashier sees the till and their receipts; purchase prices and reports stay with those you allow.</span></li>
-          <li class="bento-card"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg><strong>No receipt is lost or doubled</strong><span>Offline sales wait in a queue on the device. Each carries its own key, so a resend never creates a second receipt.</span></li>
-          <li class="bento-card"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><strong>Checked updates</strong><span>The Windows till checks the signature of every update; the Android till checks the file’s checksum and its signing key.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 08 / PRICING & INTERACTIVE OWNERSHIP CONFIGURATOR -->
-    <section class="pricing-section container section reveal" id="pricing">
-      <div class="section-intro">
-        <div class="section-intro-main">
-          <span class="eyebrow"><span class="eyebrow-index">08 /</span> Pricing</span>
-          <h2>Simple pricing.<br><span>Two ways to own it.</span></h2>
-        </div>
-        <p>Pick the plan that fits your shop, then how you want to pay: a smaller license with a monthly fee, or a one-time purchase.</p>
-      </div>
-
-      <!-- Hawk Style Interactive Register & Ownership Configurator -->
-      <div class="pricing-controls" aria-label="Plan and register calculator">
-        <div class="mode-switch" role="group" aria-label="Payment mode focus">
-          <button type="button" class="mode-btn active" data-mode-select="all">Both options</button>
-          <button type="button" class="mode-btn" data-mode-select="monthly">License + monthly</button>
-          <button type="button" class="mode-btn" data-mode-select="once">One-time purchase</button>
-        </div>
-        <div class="calc-bar">
-          <label for="calc-registers">Registers in your shop: <span class="calc-count" id="calc-registers-val">1</span></label>
-          <input type="range" id="calc-registers" class="calc-slider" min="1" max="10" value="1">
-          <span class="calc-hint">+75 TJS/mo or +1 000 TJS once per extra register</span>
-        </div>
-      </div>
-
-      <div class="pricing-grid">
-        <article class="bento-card plan">
-          <h3>Start</h3>
-          <p class="plan-for">A small shop with one or two sellers</p>
-          <div class="plan-limits"><span>Registers <strong>1</strong></span><span>Staff <strong>3</strong></span></div>
-          <div class="plan-price" data-pay-box="monthly">
-            <span class="plan-label"><span>License + monthly</span><span class="plan-extra-tag" data-price-extra="start"></span></span>
-            <div class="plan-amount"><strong data-price-upfront="start">1 500</strong> TJS</div>
-            <div class="plan-monthly">+ <strong data-price-month="start">100</strong> TJS per month</div>
-          </div>
-          <div class="plan-price plan-once" data-pay-box="once">
-            <span class="plan-label"><span>One-time purchase</span><span class="plan-extra-tag" data-price-extra="start"></span></span>
-            <div class="plan-amount"><strong data-price-once="start">5 000</strong> TJS</div>
-            <div class="plan-monthly">no monthly fee</div>
-          </div>
-          <ul class="check-list">
-            <li>Register and cash shifts</li>
-            <li>Sales history and returns</li>
-            <li>Customers and credit</li>
-            <li>Products, stock counts, write-offs</li>
-            <li>Money: till and bank</li>
-          </ul>
-          <a class="button secondary plan-select-btn" href="#demo" data-select-plan="start">Select Start <svg class="icon"><use href="#i-arrow"/></svg></a>
-        </article>
-
-        <article class="bento-card plan plan-hot">
-          <span class="plan-badge">Most popular</span>
-          <h3>Business</h3>
-          <p class="plan-for">Shops, fast food, cafés, stockrooms</p>
-          <div class="plan-limits"><span>Registers <strong>3</strong></span><span>Staff <strong>10</strong></span></div>
-          <div class="plan-price" data-pay-box="monthly">
-            <span class="plan-label"><span>License + monthly</span><span class="plan-extra-tag" data-price-extra="business"></span></span>
-            <div class="plan-amount"><strong data-price-upfront="business">3 000</strong> TJS</div>
-            <div class="plan-monthly">+ <strong data-price-month="business">200</strong> TJS per month</div>
-          </div>
-          <div class="plan-price plan-once" data-pay-box="once">
-            <span class="plan-label"><span>One-time purchase</span><span class="plan-extra-tag" data-price-extra="business"></span></span>
-            <div class="plan-amount"><strong data-price-once="business">10 000</strong> TJS</div>
-            <div class="plan-monthly">no monthly fee</div>
-          </div>
-          <ul class="check-list">
-            <li>Everything in Start</li>
-            <li>Suppliers and purchasing</li>
-            <li>Goods received at their real cost</li>
-            <li>Reports, profit, dashboard</li>
-          </ul>
-          <a class="button primary plan-select-btn" href="#demo" data-select-plan="business">Select Business <svg class="icon"><use href="#i-arrow"/></svg></a>
-        </article>
-
-        <article class="bento-card plan">
-          <h3>Pro</h3>
-          <p class="plan-for">Several points of sale, wholesale, online sales</p>
-          <div class="plan-limits"><span>Registers <strong>5</strong></span><span>Staff <strong>∞</strong></span></div>
-          <div class="plan-price" data-pay-box="monthly">
-            <span class="plan-label"><span>License + monthly</span><span class="plan-extra-tag" data-price-extra="pro"></span></span>
-            <div class="plan-amount"><strong data-price-upfront="pro">6 000</strong> TJS</div>
-            <div class="plan-monthly">+ <strong data-price-month="pro">400</strong> TJS per month</div>
-          </div>
-          <div class="plan-price plan-once" data-pay-box="once">
-            <span class="plan-label"><span>One-time purchase</span><span class="plan-extra-tag" data-price-extra="pro"></span></span>
-            <div class="plan-amount"><strong data-price-once="pro">20 000</strong> TJS</div>
-            <div class="plan-monthly">no monthly fee</div>
-          </div>
-          <ul class="check-list">
-            <li>Everything in Business</li>
-            <li>Telegram store and orders</li>
-            <li>AI connector</li>
-            <li>Unlimited staff</li>
-          </ul>
-          <a class="button secondary plan-select-btn" href="#demo" data-select-plan="pro">Select Pro <svg class="icon"><use href="#i-arrow"/></svg></a>
-        </article>
-      </div>
-
-      <div class="pay-compare">
-        <h3 class="pay-compare-title">Two ways to pay, side by side</h3>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of the two ways to pay">
-          <table class="compare-table">
-            <thead><tr><th scope="col"><span class="sr-only">Compared</span></th><th scope="col">License + monthly</th><th scope="col">One-time purchase</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Up front</th><td>from <strong>1 500</strong> TJS</td><td>from <strong>5 000</strong> TJS</td></tr>
-              <tr><th scope="row">Every month</th><td>from <strong>100</strong> TJS</td><td>no monthly fee</td></tr>
-              <tr><th scope="row">Updates and support</th><td>always included</td><td>six months included, then from 1 000 TJS a year or pay as you go</td></tr>
-              <tr><th scope="row">Choose it if</th><td>you would rather pay less at the start</td><td>you would rather not pay every month</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="pricing-terms">
-        <div><h3>License + monthly</h3><p>Pay less up front. The cloud server, sync between registers, the Android phone register, updates, and support are always included.</p></div>
-        <div><h3>One-time purchase</h3><p>No monthly fee. Six months of support and updates are included. After that, a yearly support package from 1 000 TJS, or pay as you go: remote help 100 TJS, an on-site visit 250 TJS.</p></div>
-        <div><h3>Always</h3><p>Bugs in Sellary are fixed for free. An extra register costs 75 TJS per month, or 1 000 TJS once. Try every Business feature free for 14 days.</p></div>
-      </div>
-      <p class="honest-note pricing-note">Prices in Tajik somoni, valid from December 2026.</p>
-      <div class="pricing-cta"><a class="button primary" href="#demo">Get a demo <svg class="icon"><use href="#i-arrow"/></svg></a><span>We help you pick the plan and the payment.</span></div>
-    </section>
-
-    <!-- 09 / DOWNLOADS -->
-    <section class="download-section section container reveal" id="download" aria-labelledby="download-title">
-      <div class="section-intro">
-        <div class="section-intro-main">
-          <span class="eyebrow"><span class="eyebrow-index">09 /</span> Official Releases</span>
-          <h2 id="download-title">Download <span>Sellary.</span></h2>
-        </div>
-        <p>The tills are free to download: you sign in with the account of your company. The files come from the official Sellary releases on GitHub.</p>
-      </div>
-
-      <div class="download-grid" data-release>
-        <article class="bento-card download-card" id="download-windows">
-          <div class="platform-head"><span class="platform-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span><div><h3>Windows</h3><p class="platform-kind">Cashier · installer for 64-bit Windows</p></div></div>
-          <a class="button primary download-button" data-asset="windows" href="https://github.com/alisherrik/Sellary/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download for Windows</a>
-          <p class="release-meta" data-meta="windows" aria-live="polite">Latest version on GitHub</p>
-          <ol class="install-steps"><li>Run the installer and follow its steps.</li><li>The first start needs the internet: sign in, choose the company, and the catalog downloads.</li><li>After that the till sells offline. New versions show up as a bar at the top; update between shifts.</li></ol>
-        </article>
-
-        <article class="bento-card download-card" id="download-android">
-          <div class="platform-head"><span class="platform-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><div><h3>Android</h3><p class="platform-kind">Cashier · APK file, not from Google Play</p></div></div>
-          <a class="button primary download-button" data-asset="android" href="https://github.com/alisherrik/Sellary/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download the APK</a>
-          <p class="release-meta" data-meta="android" aria-live="polite">Latest version on GitHub</p>
-          <ol class="install-steps"><li>Open this page on the phone and download the APK.</li><li>Open the file. Android asks to allow installing apps from this source: allow it once, then go back and install.</li><li>Sign in with the internet on. After that the till works offline and offers new versions itself.</li></ol>
-          <p class="requirements">Android 7.0 or newer, a 64-bit ARM (arm64) phone.</p>
-        </article>
-
-        <article class="bento-card download-card" id="download-web">
-          <div class="platform-head"><span class="platform-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><div><h3>Web version</h3><p class="platform-kind">Back office · any modern browser</p></div></div>
-          <a class="button primary download-button" href="https://sellary-frontend-production.up.railway.app/login" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Open the web version</a>
-          <p class="release-meta">Nothing to install</p>
-          <ol class="install-steps"><li>Sign in with your username and password.</li><li>Choose the company you work in.</li><li>Sections you have access to appear on the left; on a phone, at the bottom.</li></ol>
-          <p class="requirements">Needs a connection to the server. For selling without internet, use the Windows or Android till.</p>
-        </article>
-      </div>
-      <p class="all-releases"><a class="text-link" href="https://github.com/alisherrik/Sellary/releases" rel="noopener">All versions and what changed <svg class="icon"><use href="#i-arrow"/></svg></a></p>
-    </section>
-
-    <!-- 10 / DEMO REQUEST -->
-    <section class="demo-section container section reveal" id="demo" aria-labelledby="demo-title">
-      <div class="demo-copy">
-        <span class="eyebrow"><span class="eyebrow-index">10 /</span> Live Walkthrough</span>
-        <h2 id="demo-title">See Sellary on a real shop.</h2>
-        <p>Leave your name and phone. We get in touch, show the till and the back office at work, answer questions about your shop and help you pick a plan.</p>
-        <ul class="check-list">
-          <li>A demo of the till on a computer and on a phone</li>
-          <li>How goods, debts and money show up in reports</li>
-          <li>Every Business plan feature free for 14 days</li>
-        </ul>
-        <p class="demo-direct" id="demo-direct" hidden>Or write to us directly: <span id="demo-direct-links"></span></p>
-      </div>
-
-      <form class="bento-card demo-form" id="demo-form" novalidate>
-        <div class="field"><label for="demo-name">Your name</label><input id="demo-name" name="name" type="text" autocomplete="name" required maxlength="80"><span class="field-error" id="demo-name-error"></span></div>
-        <div class="field"><label for="demo-shop">Type of business</label><select id="demo-shop" name="shop"><option>Neighborhood or grocery shop</option><option>Mini-market with several tills</option><option>Wholesale or stockroom</option><option>Fast food or café</option><option>Online sales</option><option>Something else</option></select></div>
-        <div class="field"><label for="demo-phone">Phone</label><input id="demo-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="+992"><span class="field-error" id="demo-phone-error"></span></div>
-        <div class="field"><label for="demo-note">Anything to add <span class="optional">(optional)</span></label><textarea id="demo-note" name="note" rows="3" maxlength="500"></textarea></div>
-        <button class="button primary demo-submit" type="submit">Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
-        <div class="demo-result" id="demo-result" hidden tabindex="-1"></div>
-        <noscript><p class="requirements">The form needs JavaScript to prepare your message.</p></noscript>
-        <p class="form-note">Nothing is sent from this page: the form prepares a message, and you send it yourself in the app you choose.</p>
-      </form>
-    </section>
-
-    <!-- 11 / FAQ -->
-    <section class="faq-section container section reveal" id="faq">
-      <div>
-        <span class="eyebrow"><span class="eyebrow-index">11 /</span> FAQ</span>
-        <h2>A few good <br>questions.</h2>
-        <p>Practical answers before you explore.</p>
-        <a class="text-link" href="./guide/">Read the user guide <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <span class="guide-language">User documentation is currently in Russian.</span>
-      </div>
-      <div class="faq-list">
-        <details><summary>What does Sellary include?<span></span></summary><p>A browser workspace, a cashier for Windows and Android, and a Telegram storefront. Modules cover the register, sales, customers, inventory, purchasing, online orders, reports, finance, and company settings. AI access is a separate module.</p></details>
-        <details><summary>Which devices does it run on?<span></span></summary><p>The till runs on a Windows computer (64-bit) or an Android phone (Android 7.0 or newer, arm64). The back office opens in any modern browser on a computer, tablet or phone. All of them work with the same data.</p></details>
-        <details><summary>Can I sell without internet?<span></span></summary><p>Yes, with the Windows or Android cashier after online sign-in and the first catalog download. It saves sales on the device and syncs them when the connection returns. The browser register requires a connection to the server.</p></details>
-        <details><summary>What equipment do I need?<span></span></summary><p>For the till, a computer with Windows or an Android phone is enough. On a phone, the camera reads barcodes. Receipts print through the system printing of Windows or Android, so use a printer your device already prints to.</p></details>
-        <details><summary>How do I install the Android app?<span></span></summary><p>Download the APK from this page on the phone and open it. Android asks once to allow installs from that source. The app is not in Google Play; new versions are offered inside the app and are checked before they install.</p></details>
-        <details><summary>How do updates arrive?<span></span></summary><p>Both tills check for a new version themselves and show it in the app. Nothing installs in the middle of a sale: you choose when to update. The web version is always current.</p></details>
-        <details><summary>Can customers pay in more than one way?<span></span></summary><p>Yes. One sale can combine multiple tenders, including cash, configured non-cash payment methods, and one credit portion. Credit requires an identified customer. Each tender is recorded separately.</p></details>
-        <details><summary>Is the online store a separate catalog?<span></span></summary><p>You choose which products from your Sellary catalog appear in the Telegram storefront. Shoppers can search, add items to a basket, select pickup or delivery when enabled, and follow their orders. Orders must be sold through the register to affect stock and revenue.</p></details>
-        <details><summary>Can I manage more than one company?<span></span></summary><p>Yes. Users choose a company after signing in. Company data is kept separate, and member permissions determine which modules they can use and manage.</p></details>
-        <details><summary>Can I try it before paying?<span></span></summary><p>Yes. Every Business plan feature is free for 14 days. Ask for a demo and we will set up a company for you.</p></details>
-        <details><summary>Does an AI assistant control the business?<span></span></summary><p>Access is permission-based. Reports and document histories are read-only tools. The supported purchase workflow uses a signed preview followed by a commit. Physical stock counts, sales, refunds, finance movements, reconciliations, and permission changes remain human actions in the app.</p></details>
-      </div>
-    </section>
-
-    <!-- FINAL MONUMENTAL CTA -->
-    <section class="final-section container reveal">
-      <div class="final-inner">
+    <section class="container hero-wrap">
+      <div class="hero-box">
         <div>
-          <h2>A calmer counter.<br>A clearer business.</h2>
-          <p>See it at work on a demo, or download the till and look around.</p>
+          <span class="badge-pill"><span class="badge-dot"></span>14 days free · all Business features</span>
+          <h1>Run your whole shop in one simple app.</h1>
+          <p class="hero-lead">Sell on a computer or phone, see live stock, track customer debts and count your cash. Even when the internet drops, the till keeps working.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-demo>Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
+            <a class="btn btn-secondary" href="./download/"><svg class="icon"><use href="#i-download"/></svg>Download app</a>
+          </div>
+          <div class="hero-chips">
+            <span class="hero-chip"><svg class="icon"><use href="#i-monitor"/></svg>Windows till</span>
+            <span class="hero-chip"><svg class="icon"><use href="#i-phone"/></svg>Android till</span>
+            <span class="hero-chip"><svg class="icon"><use href="#i-globe"/></svg>Web back office</span>
+          </div>
         </div>
-        <div class="final-actions">
-          <a class="button primary" href="#demo">Get a demo <svg class="icon"><use href="#i-arrow"/></svg></a>
-          <a class="button secondary" href="#download"><svg class="icon"><use href="#i-download"/></svg>Download the cashier</a>
+
+        <div class="pos-card">
+          <div class="pos-top">
+            <span class="pos-title"><img src="./assets/mark.svg" width="18" height="18" alt="">Sample till</span>
+            <button type="button" class="net-pill" id="net-pill"><i></i><span id="net-label">Online</span></button>
+          </div>
+          <div class="pos-body">
+            <div class="pos-catalog">
+              <div class="pos-hint">Tap an item to add it to the receipt:</div>
+              <div class="pos-grid" id="pos-grid"></div>
+            </div>
+            <div class="pos-receipt">
+              <div class="pos-receipt-head"><strong>Current receipt</strong><span id="pos-count">3 items</span></div>
+              <div class="pos-lines" id="pos-lines"></div>
+              <div class="pos-total-box">
+                <div class="pos-total-row"><span>Total</span><strong><span id="pos-total">50.00</span> <small>TJS</small></strong></div>
+                <button type="button" class="pos-pay-btn" id="pos-pay">Complete sale</button>
+              </div>
+            </div>
+          </div>
+          <div class="pos-status" id="pos-status" role="status">
+            <svg class="icon"><use href="#i-check"/></svg>
+            <span id="pos-status-text">Sales, stock and money update together.</span>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-head">
+        <h2>Who is Sellary built for?</h2>
+      </div>
+      <div class="grid-4">
+        <article class="card info-card">
+          <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-shop"/></svg></span>
+          <h3>Grocery & local shops</h3>
+          <p>Fast barcode or name search, sell by piece or weight, record customer credit.</p>
+        </article>
+        <article class="card info-card">
+          <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span>
+          <h3>Mini-markets</h3>
+          <p>Separate sales queue on each till, while stock and cash stay unified.</p>
+        </article>
+        <article class="card info-card">
+          <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span>
+          <h3>Wholesale & stockrooms</h3>
+          <p>Sell by piece, pack or box, and receive goods at real purchase cost.</p>
+        </article>
+        <article class="card info-card">
+          <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg></span>
+          <h3>Online sellers</h3>
+          <p>Ready storefront inside Telegram — customer orders land directly in Sellary.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>5 everyday jobs of a shop — connected</h2>
+          <p>Zero accounting clutter. Simple screens where every sale updates stock and cash automatically.</p>
+        </div>
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-job-tab="sale">
+            <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>Selling
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-job-tab="stock">
+            <svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>Stock
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-job-tab="buy">
+            <svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>Purchasing
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-job-tab="debt">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Debts
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-job-tab="money">
+            <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>Money & profit
+          </button>
+        </div>
+        <div class="card tab-panel" id="job-panel" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-head">
+        <h2>Built so your counter never stops</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card feature-box">
+          <span class="icon-box"><svg class="icon"><use href="#i-wifi"/></svg></span>
+          <h3>Internet drops? Keep selling.</h3>
+          <p>The Windows and Android tills keep your catalog and receipts on the device. Serve customers offline — receipts sync automatically when connection returns.</p>
+          <a class="link-arrow" href="./download/">Download the till <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="card feature-box">
+          <span class="icon-box"><svg class="icon"><use href="#i-telegram"/></svg></span>
+          <h3>Your own Telegram shopfront</h3>
+          <p>Publish chosen products to a clean Telegram Mini App. Shoppers browse, fill a basket and order pickup or delivery right inside Telegram.</p>
+          <a class="link-arrow" href="./pricing/">Compare plans <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Get started in 3 simple steps</h2>
+        </div>
+        <div class="grid-3">
+        <article class="card step-card">
+          <span class="step-num">1</span>
+          <h3>Book a quick demo</h3>
+          <p>We show Sellary live and answer your questions in plain everyday language.</p>
+        </article>
+        <article class="card step-card">
+          <span class="step-num">2</span>
+          <h3>We set up your shop</h3>
+          <p>We open your workspace. Add products and sellers — 14 days completely free.</p>
+        </article>
+        <article class="card step-card">
+          <span class="step-num">3</span>
+          <h3>Install the till & sell</h3>
+          <p>Sign in on Windows or Android — your catalog downloads automatically.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+    <section class="section container" id="demo">
+      <div class="cta-banner">
+        <div>
+          <h2>Try Sellary in your shop free for 14 days</h2>
+          <p>We set up your workspace, walk you through the till live and help onboard your sellers.</p>
+        </div>
+        <button type="button" class="btn btn-white" data-open-demo>Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
       </div>
     </section>
   </main>
 
   <footer class="footer-wrap">
     <div class="container footer">
-      <div class="footer-brand">
-        <a class="brand" href="#" aria-label="Sellary home"><img src="./assets/mark.svg" width="28" height="28" alt="">sellary<span class="brand-dot">.</span></a>
-        <span>Every part of your shop, together.</span>
-      </div>
-      <nav class="footer-cols" aria-label="Footer">
-        <div><h2>Overview</h2><a href="#workspace">Features</a><a href="#platforms">Platforms</a><a href="#features">All features</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="#demo">Get a demo</a></div>
-        <div><h2>Download</h2><a href="#download-windows">Cashier for Windows</a><a href="#download-android">Cashier for Android</a><a href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Web version</a><a href="https://github.com/alisherrik/Sellary/releases" rel="noopener">All versions</a></div>
-        <div><h2>User guide</h2><a href="./guide/">Contents</a><a href="./guide/nachalo/">Getting started</a><a href="./guide/kassa/prodazha/">Selling at the till</a><a href="./guide/kassir-app/">The cashier app</a><a href="./guide/sklad/tovary/">Products and stock</a><a href="./guide/ai-connector/">AI connector</a></div>
+      <a class="brand" href="./"><img src="./assets/mark.svg" width="23" height="23" alt="">sellary<span class="brand-dot">.</span></a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./">Overview</a>
+        <a href="./pricing/">Pricing</a>
+        <a href="./download/">Download</a>
+        <a href="./guide/">Guide</a>
+        <a href="https://sellary-frontend-production.up.railway.app/login" rel="noopener">Sign in</a>
       </nav>
-      <div class="copyright">
-        <span>© <span id="year">2026</span> Sellary · Prices in Tajik somoni.</span>
-        <span>Press <kbd class="kbd">⌘K</kbd> for quick jump</span>
+      <div class="footer-copy">
+        <span>Your whole shop in one simple app.</span>
+        <span>© <span id="year">2026</span> Sellary · Prices in Tajik somoni (TJS).</span>
       </div>
     </div>
   </footer>
 
-  <!-- Command Palette Dialog (Linear / Attio ⌘K) -->
-  <div class="cmd-backdrop" id="cmd-backdrop" hidden role="dialog" aria-modal="true" aria-label="Command menu">
-    <div class="cmd-dialog">
-      <div class="cmd-input-row">
-        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-        <input type="search" id="cmd-input" class="cmd-input" placeholder="Jump to section, download, or switch theme…" autocomplete="off">
-        <kbd class="kbd">ESC</kbd>
+  <!-- Billz-Style Demo Request Modal -->
+  <div class="modal-backdrop" id="demo-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      <div class="modal-head">
+        <span class="badge-pill" style="margin-bottom:4px"><span class="badge-dot"></span>14 days of Business free</span>
+        <h2 id="demo-modal-title">Get a free live demo</h2>
+        <p>Leave your name and phone — we will show Sellary on a real shop setup and help pick the right plan.</p>
       </div>
-      <ul class="cmd-list" id="cmd-list"></ul>
+      <div class="selected-plan-chip" id="selected-plan-chip" hidden></div>
+      <form class="demo-form" id="demo-form" novalidate>
+        <div class="field">
+          <label for="demo-name">Your name</label>
+          <input id="demo-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          <span class="field-error" id="demo-name-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-phone">Phone number</label>
+          <input id="demo-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="+992">
+          <span class="field-error" id="demo-phone-error"></span>
+        </div>
+        <div class="field">
+          <label for="demo-shop">Type of shop</label>
+          <select id="demo-shop" name="shop"><option>Neighborhood or grocery shop</option><option>Mini-market with several tills</option><option>Wholesale or stockroom</option><option>Fast food or café</option><option>Online sales</option><option>Other</option></select>
+        </div>
+        <div class="field">
+          <label for="demo-note">Comment <span class="optional">(optional)</span></label>
+          <textarea id="demo-note" name="note" rows="2" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Get a demo <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <div class="modal-trust"><svg class="icon"><use href="#i-shield"/></svg><span>14-day free trial · no bank card required</span></div>
+      </form>
+      <div class="demo-result" id="demo-result" hidden tabindex="-1"></div>
     </div>
   </div>
 </body>
